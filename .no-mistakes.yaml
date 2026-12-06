@@ -10,6 +10,9 @@ commands:
   lint: "just lint"
   format: "just fmt"
 
+ignore_patterns:
+  - "go.sum"
+
 test:
   instructions: |
     `just test` 包含 test/e2e：它构建真实二进制，只连 127.0.0.1 的临时服务端。
@@ -34,6 +37,7 @@ document:
     同一事实只保留一个权威位置，其他位置用链接指向。文档和提交信息使用中文。
 
 review:
+  max_fix_rounds: 2
   path_instructions:
     - path: "RELEASING.md"
       instructions: |
@@ -47,9 +51,6 @@ review:
     - path: "npm/**"
       instructions: |
         npm 包只是 launcher，匿名下载 GitHub Release 资产并校验 checksums.txt；不要引入发布 token 或要求登录。
-    - path: "docs/**"
-      instructions: |
-        中文说明文档，不要求测试覆盖。
     - path: "*.md"
       instructions: |
         中文说明文档，不要求测试覆盖。
