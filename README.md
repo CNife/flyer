@@ -35,7 +35,7 @@ just build
 
 ```bash
 sudo pacman -S just golangci-lint
-curl -fsSL https://ael.sh | sh   # 安装 AEL 0.3.0 到 ~/.local/bin
+AEL_VERSION=0.3.0 curl -fsSL https://ael.sh | sh   # 安装 AEL 0.3.0 到 ~/.local/bin
 ```
 
 ```bash
