@@ -43,9 +43,13 @@ test:
 test-e2e:
     go test -shuffle=on ./test/e2e
 
-# 竞态检测，CI 的 Linux job 用
+# 竞态检测
 test-race:
     go test -race -shuffle=on ./...
+
+# 全量测试：Linux 跑 race，其他平台跑普通测试
+test-all:
+    if [ "$(uname -s)" = Linux ]; then just test-race; else just test; fi
 
 # 需要本机装 golangci-lint，版本与 .github/workflows/ci.yml 保持一致
 lint:
@@ -75,4 +79,4 @@ release-verify tag:
     bash scripts/verify-release.sh "{{tag}}"
 
 # 合入门禁：静态检查 + lint + 漏洞扫描 + 全量测试（含 E2E）
-check-full: check-fast lint vuln test
+check-full: check-fast lint vuln test-all
