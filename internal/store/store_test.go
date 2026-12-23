@@ -383,3 +383,209 @@ func TestExpirePage(t *testing.T) {
 		t.Fatalf("missing page expire: %v, want ErrNotFound", err)
 	}
 }
+
+func TestCreateOrReclaimPage(t *testing.T) {
+	ctx := context.Background()
+	now := time.Unix(1700000000, 0)
+	grace := time.Hour
+	setup := func(t *testing.T) (*Store, *Key, *Key) {
+		t.Helper()
+		st := openTestStore(t)
+		owner, err := st.CreateKey(ctx, "owner", "publisher", "hash-owner", now)
+		if err != nil {
+			t.Fatal(err)
+		}
+		other, err := st.CreateKey(ctx, "other", "publisher", "hash-other", now)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return st, owner, other
+	}
+	readHTML := func(t *testing.T, st *Store, fileName string) string {
+		t.Helper()
+		f, err := st.OpenPage(fileName)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer f.Close()
+		data, err := io.ReadAll(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(data)
+	}
+
+	t.Run("creates new slug", func(t *testing.T) {
+		st, owner, _ := setup(t)
+		expires := now.Add(time.Hour)
+		page := Page{Slug: "custom-one", Title: "Custom", FileName: "custom-one.html", PasswordHash: "hash", OwnerKeyID: &owner.ID, Size: 5, CreatedAt: now, ExpiresAt: &expires}
+		if err := st.CreateOrReclaimPage(ctx, page, []byte("first"), now, grace, false); err != nil {
+			t.Fatal(err)
+		}
+		got, err := st.GetPage(ctx, "custom-one")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got.Title != "Custom" || got.PasswordHash != "hash" || got.ExpiresAt == nil || !got.ExpiresAt.Equal(expires) {
+			t.Fatalf("page = %+v", got)
+		}
+		if readHTML(t, st, "custom-one.html") != "first" {
+			t.Fatal("file content not written")
+		}
+	})
+
+	t.Run("active conflict leaves page untouched", func(t *testing.T) {
+		st, owner, other := setup(t)
+		expires := now.Add(time.Hour)
+		page := Page{Slug: "active-one", Title: "Old", FileName: "active-one.html", PasswordHash: "hash-old", OwnerKeyID: &owner.ID, Size: 3, CreatedAt: now.Add(-time.Hour), ExpiresAt: &expires}
+		if err := st.CreatePage(ctx, page, []byte("old")); err != nil {
+			t.Fatal(err)
+		}
+		newExpires := now.Add(2 * time.Hour)
+		next := Page{Slug: "active-one", Title: "New", FileName: "active-one.html", OwnerKeyID: &other.ID, Size: 7, CreatedAt: now, ExpiresAt: &newExpires}
+		err := st.CreateOrReclaimPage(ctx, next, []byte("new-new"), now, grace, true)
+		if !errors.Is(err, ErrSlugExists) {
+			t.Fatalf("err = %v, want ErrSlugExists", err)
+		}
+		got, err := st.GetPage(ctx, "active-one")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got.Title != "Old" || got.PasswordHash != "hash-old" || got.OwnerKeyID == nil || *got.OwnerKeyID != owner.ID {
+			t.Fatalf("active page mutated: %+v", got)
+		}
+		if got.ExpiresAt == nil || !got.ExpiresAt.Equal(expires) {
+			t.Fatalf("expires = %v, want %v", got.ExpiresAt, expires)
+		}
+		if readHTML(t, st, "active-one.html") != "old" {
+			t.Fatal("active file mutated")
+		}
+	})
+
+	t.Run("permanent page conflicts", func(t *testing.T) {
+		st, owner, _ := setup(t)
+		page := Page{Slug: "perm-one", Title: "Old", FileName: "perm-one.html", OwnerKeyID: &owner.ID, Size: 3, CreatedAt: now}
+		if err := st.CreatePage(ctx, page, []byte("old")); err != nil {
+			t.Fatal(err)
+		}
+		err := st.CreateOrReclaimPage(ctx, page, []byte("new"), now, grace, true)
+		if !errors.Is(err, ErrSlugExists) {
+			t.Fatalf("err = %v, want ErrSlugExists", err)
+		}
+	})
+
+	t.Run("grace same owner reclaims and resets metadata", func(t *testing.T) {
+		st, owner, _ := setup(t)
+		expired := now.Add(-30 * time.Minute)
+		old := Page{Slug: "reclaim-own", Title: "Old", FileName: "reclaim-own.html", PasswordHash: "hash-old", OwnerKeyID: &owner.ID, Size: 3, CreatedAt: now.Add(-2 * time.Hour), ExpiresAt: &expired}
+		if err := st.CreatePage(ctx, old, []byte("old")); err != nil {
+			t.Fatal(err)
+		}
+		newexp := now.Add(2 * time.Hour)
+		next := Page{Slug: "reclaim-own", Title: "New", FileName: "reclaim-own.html", PasswordHash: "hash-new", OwnerKeyID: &owner.ID, Size: 8, CreatedAt: now, ExpiresAt: &newexp}
+		if err := st.CreateOrReclaimPage(ctx, next, []byte("new html"), now, grace, false); err != nil {
+			t.Fatal(err)
+		}
+		got, err := st.GetPage(ctx, "reclaim-own")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got.Title != "New" || got.PasswordHash != "hash-new" || got.Size != 8 || !got.CreatedAt.Equal(now) {
+			t.Fatalf("metadata not reset: %+v", got)
+		}
+		if got.ExpiresAt == nil || !got.ExpiresAt.Equal(newexp) {
+			t.Fatalf("expires = %v, want %v", got.ExpiresAt, newexp)
+		}
+		if readHTML(t, st, "reclaim-own.html") != "new html" {
+			t.Fatal("file not replaced")
+		}
+	})
+
+	t.Run("grace admin reclaims another owner", func(t *testing.T) {
+		st, owner, other := setup(t)
+		expired := now.Add(-30 * time.Minute)
+		old := Page{Slug: "reclaim-adm", Title: "Old", FileName: "reclaim-adm.html", OwnerKeyID: &owner.ID, Size: 3, CreatedAt: now.Add(-2 * time.Hour), ExpiresAt: &expired}
+		if err := st.CreatePage(ctx, old, []byte("old")); err != nil {
+			t.Fatal(err)
+		}
+		next := Page{Slug: "reclaim-adm", Title: "Admin", FileName: "reclaim-adm.html", OwnerKeyID: &other.ID, Size: 7, CreatedAt: now, ExpiresAt: &expired}
+		if err := st.CreateOrReclaimPage(ctx, next, []byte("adm html"), now, grace, true); err != nil {
+			t.Fatal(err)
+		}
+		got, err := st.GetPage(ctx, "reclaim-adm")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got.Title != "Admin" || got.OwnerKeyID == nil || *got.OwnerKeyID != other.ID {
+			t.Fatalf("page = %+v", got)
+		}
+		if readHTML(t, st, "reclaim-adm.html") != "adm html" {
+			t.Fatal("file not replaced")
+		}
+	})
+
+	t.Run("grace other key conflicts", func(t *testing.T) {
+		st, owner, other := setup(t)
+		expired := now.Add(-30 * time.Minute)
+		old := Page{Slug: "reclaim-oth", Title: "Old", FileName: "reclaim-oth.html", OwnerKeyID: &owner.ID, Size: 3, CreatedAt: now.Add(-2 * time.Hour), ExpiresAt: &expired}
+		if err := st.CreatePage(ctx, old, []byte("old")); err != nil {
+			t.Fatal(err)
+		}
+		next := Page{Slug: "reclaim-oth", Title: "New", FileName: "reclaim-oth.html", OwnerKeyID: &other.ID, Size: 3, CreatedAt: now, ExpiresAt: &expired}
+		err := st.CreateOrReclaimPage(ctx, next, []byte("new"), now, grace, false)
+		if !errors.Is(err, ErrSlugExists) {
+			t.Fatalf("err = %v, want ErrSlugExists", err)
+		}
+		got, err := st.GetPage(ctx, "reclaim-oth")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got.Title != "Old" || got.OwnerKeyID == nil || *got.OwnerKeyID != owner.ID {
+			t.Fatalf("page mutated: %+v", got)
+		}
+		if readHTML(t, st, "reclaim-oth.html") != "old" {
+			t.Fatal("file mutated")
+		}
+	})
+
+	t.Run("grace boundary still conflicts for another key", func(t *testing.T) {
+		st, owner, other := setup(t)
+		expired := now.Add(-grace)
+		old := Page{Slug: "reclaim-bnd", Title: "Old", FileName: "reclaim-bnd.html", OwnerKeyID: &owner.ID, Size: 3, CreatedAt: now.Add(-2 * time.Hour), ExpiresAt: &expired}
+		if err := st.CreatePage(ctx, old, []byte("old")); err != nil {
+			t.Fatal(err)
+		}
+		next := Page{Slug: "reclaim-bnd", Title: "New", FileName: "reclaim-bnd.html", OwnerKeyID: &other.ID, Size: 3, CreatedAt: now, ExpiresAt: &expired}
+		err := st.CreateOrReclaimPage(ctx, next, []byte("new"), now, grace, false)
+		if !errors.Is(err, ErrSlugExists) {
+			t.Fatalf("err = %v, want ErrSlugExists", err)
+		}
+	})
+
+	t.Run("after grace any key reclaims", func(t *testing.T) {
+		st, owner, other := setup(t)
+		expired := now.Add(-2 * time.Hour)
+		old := Page{Slug: "reclaim-late", Title: "Old", FileName: "reclaim-late.html", PasswordHash: "hash-old", OwnerKeyID: &owner.ID, Size: 3, CreatedAt: now.Add(-3 * time.Hour), ExpiresAt: &expired}
+		if err := st.CreatePage(ctx, old, []byte("old")); err != nil {
+			t.Fatal(err)
+		}
+		newexp := now.Add(time.Hour)
+		next := Page{Slug: "reclaim-late", Title: "New", FileName: "reclaim-late.html", OwnerKeyID: &other.ID, Size: 7, CreatedAt: now, ExpiresAt: &newexp}
+		if err := st.CreateOrReclaimPage(ctx, next, []byte("new html"), now, grace, false); err != nil {
+			t.Fatal(err)
+		}
+		got, err := st.GetPage(ctx, "reclaim-late")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got.Title != "New" || got.PasswordHash != "" || got.OwnerKeyID == nil || *got.OwnerKeyID != other.ID {
+			t.Fatalf("metadata not reset: %+v", got)
+		}
+		if got.ExpiresAt == nil || !got.ExpiresAt.Equal(newexp) || !got.CreatedAt.Equal(now) {
+			t.Fatalf("times = %v / %v", got.ExpiresAt, got.CreatedAt)
+		}
+		if readHTML(t, st, "reclaim-late.html") != "new html" {
+			t.Fatal("file not replaced")
+		}
+	})
+}

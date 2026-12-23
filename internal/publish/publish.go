@@ -25,6 +25,9 @@ var (
 	ErrTTLTooLarge   = errors.New("ttl exceeds server maximum")
 	ErrPassword      = errors.New("password is too long")
 	ErrSlug          = errors.New("could not generate slug")
+	ErrInvalidSlug   = errors.New("invalid slug: must be 3-64 characters of letters, digits, '-' or '_', starting and ending with a letter or digit")
+	ErrReservedSlug  = errors.New("slug is reserved")
+	ErrSlugExists    = errors.New("slug already exists")
 	ErrStore         = errors.New("could not store page")
 	ErrSlugExhausted = errors.New("could not allocate a slug")
 )
@@ -35,13 +38,15 @@ const slugAttempts = 8
 // in production; tests substitute an in-process implementation.
 type Pages interface {
 	CreatePage(ctx context.Context, p store.Page, html []byte) error
+	CreateOrReclaimPage(ctx context.Context, p store.Page, html []byte, now time.Time, grace time.Duration, isAdmin bool) error
 	UpdatePage(ctx context.Context, slug string, u store.PageUpdate, now time.Time, html []byte) error
 }
 
 // Config holds the server's Page rules.
 type Config struct {
-	DefaultTTL time.Duration
-	MaxTTL     time.Duration
+	DefaultTTL  time.Duration
+	MaxTTL      time.Duration
+	GracePeriod time.Duration
 	// MaxHTMLBytes is the maximum accepted HTML size in bytes. It must be
 	// positive; a zero value rejects every non-empty Page.
 	MaxHTMLBytes int64
@@ -64,11 +69,13 @@ func New(cfg Config, pages Pages) *Publisher {
 // caller only transports it.
 type Request struct {
 	HTML       string
+	Slug       string
 	Title      string
 	Password   string
 	TTLSeconds int64
 	Permanent  bool
 	OwnerKeyID *int64
+	IsAdmin    bool
 	Now        time.Time
 }
 
@@ -98,6 +105,14 @@ func (p *Publisher) Publish(ctx context.Context, req Request) (Result, error) {
 	if err := p.validateTTL(req.TTLSeconds); err != nil {
 		return Result{}, err
 	}
+	if req.Slug != "" {
+		if !auth.ValidSlug(req.Slug) {
+			return Result{}, ErrInvalidSlug
+		}
+		if auth.IsReservedSlug(req.Slug) {
+			return Result{}, ErrReservedSlug
+		}
+	}
 
 	var expires *time.Time
 	if !req.Permanent {
@@ -119,6 +134,30 @@ func (p *Publisher) Publish(ctx context.Context, req Request) (Result, error) {
 			return Result{}, fmt.Errorf("%w: %w", ErrPassword, err)
 		}
 		passwordHash = hash
+	}
+
+	if req.Slug != "" {
+		title := strings.TrimSpace(req.Title)
+		if title == "" {
+			title = req.Slug
+		}
+		err := p.pages.CreateOrReclaimPage(ctx, store.Page{
+			Slug:         req.Slug,
+			Title:        title,
+			FileName:     req.Slug + ".html",
+			PasswordHash: passwordHash,
+			OwnerKeyID:   req.OwnerKeyID,
+			Size:         int64(len(req.HTML)),
+			CreatedAt:    req.Now,
+			ExpiresAt:    expires,
+		}, []byte(req.HTML), req.Now, p.cfg.GracePeriod, req.IsAdmin)
+		if errors.Is(err, store.ErrSlugExists) {
+			return Result{}, ErrSlugExists
+		}
+		if err != nil {
+			return Result{}, fmt.Errorf("%w: %w", ErrStore, err)
+		}
+		return Result{Slug: req.Slug, ExpiresAt: expires, Protected: passwordHash != ""}, nil
 	}
 
 	for range slugAttempts {

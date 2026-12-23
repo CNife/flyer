@@ -61,6 +61,7 @@ func New(cfg config.Config, st *store.Store, logger *log.Logger) *Server {
 	publisher := publish.New(publish.Config{
 		DefaultTTL:   cfg.DefaultTTL.Duration,
 		MaxTTL:       cfg.MaxTTL.Duration,
+		GracePeriod:  cfg.GracePeriod.Duration,
 		MaxHTMLBytes: cfg.MaxUploadBytes,
 	}, st)
 	s := &Server{
@@ -211,11 +212,13 @@ func (s *Server) handlePublish(w http.ResponseWriter, r *http.Request) {
 
 	res, err := s.publisher.Publish(r.Context(), publish.Request{
 		HTML:       req.HTML,
+		Slug:       req.Slug,
 		Title:      req.Title,
 		Password:   req.Password,
 		TTLSeconds: req.TTLSeconds,
 		Permanent:  req.Permanent,
 		OwnerKeyID: id.keyID,
+		IsAdmin:    id.isAdmin,
 		Now:        now,
 	})
 	if err != nil {
@@ -318,6 +321,12 @@ func publishHTTPError(err error) (int, string) {
 		return http.StatusBadRequest, publish.ErrTTLTooLarge.Error()
 	case errors.Is(err, publish.ErrPassword):
 		return http.StatusBadRequest, publish.ErrPassword.Error()
+	case errors.Is(err, publish.ErrInvalidSlug):
+		return http.StatusBadRequest, publish.ErrInvalidSlug.Error()
+	case errors.Is(err, publish.ErrReservedSlug):
+		return http.StatusBadRequest, publish.ErrReservedSlug.Error()
+	case errors.Is(err, publish.ErrSlugExists):
+		return http.StatusConflict, publish.ErrSlugExists.Error()
 	case errors.Is(err, publish.ErrSlug):
 		return http.StatusInternalServerError, publish.ErrSlug.Error()
 	case errors.Is(err, publish.ErrSlugExhausted):
