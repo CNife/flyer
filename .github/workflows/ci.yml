@@ -19,6 +19,7 @@ env:
   # 与 README「开发」段的本机版本保持一致：golangci-lint 手动 bump。
   GOLANGCI_LINT_VERSION: v2.15.0
   JUST_VERSION: "1.59.0"
+  AEL_VERSION: "0.3.0"
 
 jobs:
   lint:
@@ -114,6 +115,40 @@ jobs:
 
       - name: Vulnerability scan
         run: just vuln
+
+  ael:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install AEL
+        run: |
+          curl -fsSL https://ael.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/ael" --version
+
+      - name: Check architecture spec
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            TARGET="origin/$BASE_REF"
+            git fetch --no-tags origin "refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
+            git merge-base --is-ancestor "$TARGET" HEAD
+          elif [ "$EVENT_NAME" = "push" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            TARGET="$BEFORE_SHA"
+          else
+            TARGET="HEAD"
+          fi
+          ael diff --base "$TARGET" --fail-on-breaking HEAD | tee -a "$GITHUB_STEP_SUMMARY"
+          ael check --allow-spec-edit --strict --base "$TARGET"
 
   test-macos:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

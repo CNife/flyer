@@ -63,6 +63,10 @@ vuln:
 workflows:
     go tool actionlint
 
+# AEL 架构规格检查
+ael-check:
+    ael check --no-daemon --strict
+
 # 提交前快检：仅静态检查，秒级
 check-fast: fmt-check tidy-check vet workflows
 
