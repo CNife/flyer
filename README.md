@@ -39,24 +39,15 @@ sudo pacman -S just golangci-lint
 
 ```bash
 just setup                # 挂载 .githooks/pre-commit，每个 clone 一次
-just check                # 提交前快检：gofmt / go mod tidy / go vet / go test
+just check-fast           # 提交前快检：gofmt / go mod tidy / go vet / actionlint
+just check-full           # 合入门禁：check-fast + golangci-lint + govulncheck + 全量测试
 just test-e2e             # 只跑端到端测试
-just ci                   # 全量门禁：check + golangci-lint + govulncheck + actionlint
 just release-policy-test  # 发布策略回归测试（临时 git 仓库）
 just docker-smoke flyer:ci # 本地容器 smoke（先 docker build -t flyer:ci .）
 just --list               # 全部任务
 ```
 
-`just test` 包含 `test/e2e`：测试会构建真实二进制，启动只监听 `127.0.0.1` 的临时服务端，覆盖发布、密码、过期、管理、配置和并发。它不连生产地址，也不要求外部服务。CI 在 macOS/Windows 跑普通测试，Linux 用 race 跑同一套；CI 是合并前的权威门，no-mistakes 只做推送前早反馈。
-
-推送前走 no-mistakes 门禁（每个 clone 先 `no-mistakes init`）：
-
-```bash
-git push no-mistakes <branch>   # review / test / lint 通过后自动推送并开 PR
-no-mistakes axi                 # 查看当前分支的 run 状态
-```
-
-门禁命令和审查策略在 `.no-mistakes.yaml`，与 `just` 的 recipe 一致。
+`just test` 包含 `test/e2e`：测试会构建真实二进制，启动只监听 `127.0.0.1` 的临时服务端，覆盖发布、密码、过期、管理、配置和并发。它不连生产地址，也不要求外部服务。CI 在 Linux 跑 `just check-full`（含 race），在 macOS/Windows 跑普通测试；CI 是合并前的权威门。
 
 ## 服务端部署
 

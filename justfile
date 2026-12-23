@@ -43,9 +43,13 @@ test:
 test-e2e:
     go test -shuffle=on ./test/e2e
 
-# 竞态检测，CI 的 Linux job 用
+# 竞态检测
 test-race:
     go test -race -shuffle=on ./...
+
+# 全量测试：Linux 跑 race，其他平台跑普通测试
+test-all:
+    if [ "$(uname -s)" = Linux ]; then just test-race; else just test; fi
 
 # 需要本机装 golangci-lint，版本与 .github/workflows/ci.yml 保持一致
 lint:
@@ -59,8 +63,8 @@ vuln:
 workflows:
     go tool actionlint
 
-# 提交前快检
-check: fmt-check tidy-check vet test
+# 提交前快检：仅静态检查，秒级
+check-fast: fmt-check tidy-check vet workflows
 
 # 发布策略测试（临时 git 仓库；需要 node）
 release-policy-test:
@@ -74,5 +78,5 @@ docker-smoke image="flyer:ci":
 release-verify tag:
     bash scripts/verify-release.sh "{{tag}}"
 
-# 本地全量门禁
-ci: check lint vuln workflows
+# 合入门禁：静态检查 + lint + 漏洞扫描 + 全量测试（含 E2E）
+check-full: check-fast lint vuln test-all

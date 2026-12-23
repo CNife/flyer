@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  JUST_VERSION: "1.59.0"
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -26,10 +29,14 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - uses: extractions/setup-just@v4
+        with:
+          just-version: ${{ env.JUST_VERSION }}
+
       - name: Test
         run: |
-          go test ./...
-          go vet ./...
+          just test
+          just vet
 
       - name: GoReleaser
         uses: goreleaser/goreleaser-action@v7

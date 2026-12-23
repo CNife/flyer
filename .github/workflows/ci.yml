@@ -19,9 +19,9 @@ env:
   JUST_VERSION: "1.59.0"
 
 jobs:
-  lint:
+  check-full:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
 
@@ -34,21 +34,20 @@ jobs:
         with:
           just-version: ${{ env.JUST_VERSION }}
 
-      - name: Format, tidy, workflows
-        run: |
-          just fmt-check
-          just tidy-check
-          just workflows
-
-      - uses: golangci/golangci-lint-action@v9
+      - name: Install golangci-lint
+        uses: golangci/golangci-lint-action@v9
         with:
           version: ${{ env.GOLANGCI_LINT_VERSION }}
+          install-only: true
+
+      - name: Full gate
+        run: just check-full
 
   test:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -64,31 +63,7 @@ jobs:
           just-version: ${{ env.JUST_VERSION }}
 
       - name: Test
-        if: runner.os != 'Linux'
         run: just test
-
-      # Linux runs the whole suite once under the race detector; the plain run
-      # would duplicate the same tests in the same clean environment.
-      - name: Test with race detector
-        if: runner.os == 'Linux'
-        run: just test-race
-
-  vuln:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache: true
-
-      - uses: extractions/setup-just@v4
-        with:
-          just-version: ${{ env.JUST_VERSION }}
-
-      - run: just vuln
 
   release-config:
     runs-on: ubuntu-latest

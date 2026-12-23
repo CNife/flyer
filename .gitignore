@@ -5,5 +5,11 @@
 *.db-wal
 /pages/
 .env
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
 /npm/node_modules/
 /npm/*.tgz

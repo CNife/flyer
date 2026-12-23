@@ -65,7 +65,7 @@ main commit
 4. 本地校验：
 
    ```bash
-   just ci
+   just check-full
    just release-policy-test
    docker build -t flyer:ci .
    just docker-smoke flyer:ci
