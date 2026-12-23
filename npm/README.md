@@ -24,7 +24,7 @@ flyer update <url-or-slug> report.html --ttl 24h
 
 `stdout` is only the URL; metadata and the QR code go to `stderr`. Use `--no-qr` in scripts and `--json` for structured output.
 
-`--slug` assigns a custom 3-64 character link slug (letters, digits, `-`, `_`; starting and ending with a letter or digit). Omitted, a random 8-character slug is generated.
+`--slug` assigns a custom 3-64 character link slug (letters, digits, `-`, `_`; starting and ending with a letter or digit). `health`, `api`, and `admin` are reserved (case-insensitive); an active Page with the same slug conflicts. Omitted, a random 8-character slug is generated.
 
 `update` replaces the HTML at the same URL; the slug and link do not change. Omitted metadata keeps its current value.
 
