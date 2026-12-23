@@ -30,12 +30,22 @@ type updateCall struct {
 	html   string
 }
 
+type reclaimCall struct {
+	page    store.Page
+	html    string
+	now     time.Time
+	grace   time.Duration
+	isAdmin bool
+}
+
 // fakePages is the in-process adapter behind the seam.
 type fakePages struct {
-	calls     []pageCall
-	updates   []updateCall
-	err       func(call int) error
-	updateErr error
+	calls      []pageCall
+	reclaims   []reclaimCall
+	updates    []updateCall
+	err        func(call int) error
+	reclaimErr error
+	updateErr  error
 }
 
 func (f *fakePages) CreatePage(_ context.Context, p store.Page, html []byte) error {
@@ -46,6 +56,11 @@ func (f *fakePages) CreatePage(_ context.Context, p store.Page, html []byte) err
 	return nil
 }
 
+func (f *fakePages) CreateOrReclaimPage(_ context.Context, p store.Page, html []byte, now time.Time, grace time.Duration, isAdmin bool) error {
+	f.reclaims = append(f.reclaims, reclaimCall{page: p, html: string(html), now: now, grace: grace, isAdmin: isAdmin})
+	return f.reclaimErr
+}
+
 func (f *fakePages) UpdatePage(_ context.Context, slug string, u store.PageUpdate, _ time.Time, html []byte) error {
 	f.updates = append(f.updates, updateCall{slug: slug, update: u, html: string(html)})
 	return f.updateErr
@@ -53,7 +68,7 @@ func (f *fakePages) UpdatePage(_ context.Context, slug string, u store.PageUpdat
 
 func testPublisher(t *testing.T, pages Pages) *Publisher {
 	t.Helper()
-	p := New(Config{DefaultTTL: defaultTTL, MaxTTL: maxTTL, MaxHTMLBytes: maxHTMLBytes}, pages)
+	p := New(Config{DefaultTTL: defaultTTL, MaxTTL: maxTTL, GracePeriod: 2 * time.Hour, MaxHTMLBytes: maxHTMLBytes}, pages)
 	p.newSlug = func() (string, error) { return "abcd1234", nil }
 	return p
 }
@@ -440,6 +455,112 @@ func TestUpdateRules(t *testing.T) {
 		pages := &fakePages{updateErr: errors.New("disk full")}
 		_, err := testPublisher(t, pages).Update(context.Background(), existingPage(),
 			UpdateRequest{HTML: "<h1>new</h1>"}, fixedNow)
+		if !errors.Is(err, ErrStore) {
+			t.Fatalf("err = %v, want ErrStore", err)
+		}
+	})
+}
+
+func TestCustomSlugPublish(t *testing.T) {
+	t.Run("invalid slug", func(t *testing.T) {
+		cases := []string{"ab", strings.Repeat("a", 65), "-abc", "abc-", "_abc", "abc_", "a b", "a.b", "team/report"}
+		for _, slug := range cases {
+			pages := &fakePages{}
+			req := baseRequest()
+			req.Slug = slug
+			_, err := testPublisher(t, pages).Publish(context.Background(), req)
+			if !errors.Is(err, ErrInvalidSlug) {
+				t.Errorf("slug %q: err = %v, want ErrInvalidSlug", slug, err)
+			}
+			if len(pages.calls) != 0 || len(pages.reclaims) != 0 {
+				t.Errorf("slug %q: persisted %d/%d pages", slug, len(pages.calls), len(pages.reclaims))
+			}
+		}
+	})
+
+	t.Run("reserved slug", func(t *testing.T) {
+		for _, slug := range []string{"health", "API", "Admin"} {
+			pages := &fakePages{}
+			req := baseRequest()
+			req.Slug = slug
+			_, err := testPublisher(t, pages).Publish(context.Background(), req)
+			if !errors.Is(err, ErrReservedSlug) {
+				t.Errorf("slug %q: err = %v, want ErrReservedSlug", slug, err)
+			}
+			if len(pages.calls) != 0 || len(pages.reclaims) != 0 {
+				t.Errorf("slug %q: persisted %d/%d pages", slug, len(pages.calls), len(pages.reclaims))
+			}
+		}
+	})
+
+	t.Run("conflict is not retried", func(t *testing.T) {
+		pages := &fakePages{reclaimErr: store.ErrSlugExists}
+		req := baseRequest()
+		req.Slug = "my-report"
+		_, err := testPublisher(t, pages).Publish(context.Background(), req)
+		if !errors.Is(err, ErrSlugExists) {
+			t.Fatalf("err = %v, want ErrSlugExists", err)
+		}
+		if len(pages.reclaims) != 1 || len(pages.calls) != 0 {
+			t.Fatalf("reclaims=%d calls=%d", len(pages.reclaims), len(pages.calls))
+		}
+	})
+
+	t.Run("publishes with full metadata", func(t *testing.T) {
+		pages := &fakePages{}
+		owner := int64(9)
+		req := baseRequest()
+		req.Slug = "my-report"
+		req.Title = "  Weekly Report  "
+		req.Password = "secret"
+		req.OwnerKeyID = &owner
+		req.IsAdmin = true
+		got, err := testPublisher(t, pages).Publish(context.Background(), req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got.Slug != "my-report" || !got.Protected || got.ExpiresAt == nil || !got.ExpiresAt.Equal(*at(defaultTTL)) {
+			t.Fatalf("result = %+v", got)
+		}
+		if len(pages.reclaims) != 1 || len(pages.calls) != 0 {
+			t.Fatalf("reclaims=%d calls=%d", len(pages.reclaims), len(pages.calls))
+		}
+		call := pages.reclaims[0]
+		if call.page.Slug != "my-report" || call.page.FileName != "my-report.html" || call.page.Title != "Weekly Report" {
+			t.Fatalf("page = %+v", call.page)
+		}
+		if call.page.Size != int64(len(req.HTML)) || !call.page.CreatedAt.Equal(fixedNow) {
+			t.Fatalf("size/created = %d/%v", call.page.Size, call.page.CreatedAt)
+		}
+		if call.page.OwnerKeyID == nil || *call.page.OwnerKeyID != owner {
+			t.Fatal("owner not carried")
+		}
+		if call.html != req.HTML || !call.now.Equal(fixedNow) || call.grace != 2*time.Hour || !call.isAdmin {
+			t.Fatalf("call = %+v", call)
+		}
+		ok, err := auth.VerifyPassword(call.page.PasswordHash, "secret")
+		if err != nil || !ok {
+			t.Fatalf("password hash unusable: ok=%v err=%v", ok, err)
+		}
+	})
+
+	t.Run("title defaults to custom slug", func(t *testing.T) {
+		pages := &fakePages{}
+		req := baseRequest()
+		req.Slug = "my-report"
+		if _, err := testPublisher(t, pages).Publish(context.Background(), req); err != nil {
+			t.Fatal(err)
+		}
+		if got := pages.reclaims[0].page.Title; got != "my-report" {
+			t.Fatalf("title = %q, want my-report", got)
+		}
+	})
+
+	t.Run("storage failure", func(t *testing.T) {
+		pages := &fakePages{reclaimErr: errors.New("disk full")}
+		req := baseRequest()
+		req.Slug = "my-report"
+		_, err := testPublisher(t, pages).Publish(context.Background(), req)
 		if !errors.Is(err, ErrStore) {
 			t.Fatalf("err = %v, want ErrStore", err)
 		}

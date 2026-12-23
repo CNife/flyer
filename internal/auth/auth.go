@@ -28,10 +28,19 @@ const (
 	SessionCookie    = "flyer_session"
 )
 
-var slugPattern = regexp.MustCompile(`^[A-Za-z0-9]{4,32}$`)
+var slugPattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{1,62}[A-Za-z0-9]$`)
 
 func ValidSlug(s string) bool {
 	return slugPattern.MatchString(s)
+}
+
+func IsReservedSlug(s string) bool {
+	switch strings.ToLower(s) {
+	case "health", "api", "admin":
+		return true
+	default:
+		return false
+	}
 }
 
 // NewSlug returns an 8 character base62 slug.
