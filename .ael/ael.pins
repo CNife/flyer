@@ -1,0 +1,1580 @@
+{
+  "entities": {
+    "invariant.active_slug_unique": {
+      "verifier_symbols": {
+        "internal::publish::publish_test::TestCustomSlugPublish": {
+          "file": "internal/publish/publish_test.go",
+          "signature_hash": "b155a396ce095dfc0a9775b8edae82bf68c86143eb0552c2cec19503e92dcf7e",
+          "body_hash": "85fcfc42b08f70f142ca5d487d499f639c743efe8f6f395563e5aceb5d005ac0"
+        },
+        "internal::store::store_test::TestCreateOrReclaimPage": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "9022cfdf69a7da777bd92c638133c5432b2887e19268ca77e2eb190780b29f46",
+          "body_hash": "3a38a45427a39b86945941c36119c43cb71510f023bf94ce6953aa22800099ec"
+        },
+        "internal::store::store_test::TestDuplicateSlugDoesNotOverwrite": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "882b015032a8d35fc254c507fef19bde431f98dce8faea3df0b4afa5dce142f7",
+          "body_hash": "d5c9bd948705353f6a855dca1f7efafba405f545835da7bef49948315a9ef5d1"
+        },
+        "test::e2e::slug_test::TestCustomSlugConflict": {
+          "file": "test/e2e/slug_test.go",
+          "signature_hash": "79624dc9a6ed86ba0ad3635ed550eb2bf767b10c154ed4adc01852ec4b1283a1",
+          "body_hash": "30a3af4d5e716ec468d7093ec141e2fbfefafd533cc956f0ff67f172db4df423"
+        }
+      }
+    },
+    "invariant.atomic_page_write": {
+      "verifier_symbols": {
+        "internal::store::store_test::TestDuplicateSlugDoesNotOverwrite": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "882b015032a8d35fc254c507fef19bde431f98dce8faea3df0b4afa5dce142f7",
+          "body_hash": "d5c9bd948705353f6a855dca1f7efafba405f545835da7bef49948315a9ef5d1"
+        },
+        "internal::store::store_test::TestUpdatePage": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "c3a5a2fee69cb52181c78fe6d71e73775a29fda15b81839b0b299daf43e0d8bc",
+          "body_hash": "d43023af20f01ebe1e4062905d2e429851503556a7ae3ec6c1ed4d4a3001f54c"
+        },
+        "test::e2e::manage_test::TestConcurrentPublish": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "6cf1ae5e6a0dc22410c5eb01149e178aee71d28163ec745a9aca84e6b2405e86",
+          "body_hash": "04e38419af5db1cb17830c640e6f9f60c80958a1991f8cf36f23df0656a1b471"
+        }
+      }
+    },
+    "invariant.cookie_binding": {
+      "verifier_symbols": {
+        "internal::auth::auth_test::TestSignerBindsSlugAndExpiry": {
+          "file": "internal/auth/auth_test.go",
+          "signature_hash": "f4d7abb01a80f24afdda00ccd67aafea42c24c402dfd6a0e5291efb8861fd354",
+          "body_hash": "7b7ee935c383b88d75efd5076991eb0bc0e1221b0aa43ff1aadb5042d25fe077"
+        },
+        "internal::server::server_test::TestPasswordPage": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "898f9dd0ffd5d2dbfd67738f3a8b80ec93fabc6bc4648bfb366334d7db284146",
+          "body_hash": "f9247fac693ebeccf9e290e6341790d7481530c341d8a28f0fc88c36598a50fb"
+        }
+      }
+    },
+    "invariant.credential_integrity": {
+      "verifier_symbols": {
+        "internal::auth::auth_test::TestPasswordHashVerify": {
+          "file": "internal/auth/auth_test.go",
+          "signature_hash": "4640e70963476fa16a604b4861b6b92de05769589615673bd09b2681df5754f3",
+          "body_hash": "fcc597d205ad66a0faf07d679d1fc94251cafec3f6f5874564cf46b055d4d75f"
+        },
+        "internal::auth::auth_test::TestSlugAndKeyShapes": {
+          "file": "internal/auth/auth_test.go",
+          "signature_hash": "73cda3625b62f69eda26594f0bcaaabb2b059b47eb1fa5d02f7a01b0783e55e2",
+          "body_hash": "a858a1df61f27005ea8679cc948065870f28586d69137f3139446035021651d4"
+        },
+        "internal::server::server_test::TestKeys": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "6ead7cb176083eab34b12fd349081e17364b2375709b98aac62164a7b5b1f0e8",
+          "body_hash": "14ae2eca4ffd6a385b5976cb0fbf4b723de628e9734abca271a2bb0c7832f9f2"
+        },
+        "internal::server::server_test::TestPublishRequiresKey": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "98f72a5edca37ba261d355d0118183ecb7676bdee7d839e2dabfef9c061c9267",
+          "body_hash": "e1abc7ae15759c3dbe695f91c94becef605648b98e9c112b9188d858051e275d"
+        },
+        "internal::store::store_test::TestKeys": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "6ead7cb176083eab34b12fd349081e17364b2375709b98aac62164a7b5b1f0e8",
+          "body_hash": "0aef0d880d016546334b4f800860b5f4a8c920525c9fae24214f883f3979f7ce"
+        }
+      }
+    },
+    "invariant.expiry_masking": {
+      "verifier_symbols": {
+        "internal::server::server_test::TestExpiredPage": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "fc3f3d044dc79326858928b0e1626bafddc537769003e8f8e3feb65f221358b9",
+          "body_hash": "75147011242e62f2115acf17afb00d8383f18dabf4464df51b8edb0c1fbf0d6e"
+        },
+        "internal::store::store_test::TestCleanupHonorsGrace": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "162753e521a133b71287e78b3a23c6b8f29c5de0ca54e3e111eaeeef04758971",
+          "body_hash": "53c9524fc4681a0c5b4fdac5fd35cd4aae598d6e8c58301a00d17989ff9fcf43"
+        },
+        "test::e2e::publish_test::TestExpiryAndCleanup": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "609e45cd17ccb86dc0bf649a4d56965f83ae5a51d3d8beeafb5b5e6868a041c1",
+          "body_hash": "f6bbfbb54c0eb04cb29ba2fd2b26441247f97d2e1ee2f36ba65ca3bbb86857cc"
+        },
+        "test::e2e::update_test::TestUpdateOwnershipAndExpiry": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "124dc694f64bc6bd8b2a36f848b8dbe98419dcf9e64b8380afcc9845c9dcc0ed",
+          "body_hash": "0a63361104c823597a029b3f9fd03012509e1d268c7a9d98cab62098f1b7c06b"
+        }
+      }
+    },
+    "invariant.list_scoping": {
+      "verifier_symbols": {
+        "internal::pages::pages_test::TestListVisibility": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "1af4d149dc5eae31773b8c7585053e191fd2c1724585c4f6f445ec1e4c046215",
+          "body_hash": "18834f00f34e6944bdf0824e2cab15ef6516b50a0f79456ccdf1d22f93f81788"
+        },
+        "internal::server::server_test::TestPageManagementHTTP": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "6cdea731940c192c6b6f94457d732e1e0f3b0d484320d216e39dcb6ce104c748",
+          "body_hash": "69fa24af3ecdf13c40569d4fff1e2b8ab6de47d4a1a45e7821f9a07b3b77d4e0"
+        },
+        "test::e2e::manage_test::TestAuthAndOwnership": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "d0209cd3fd4b90d836b3c79426302225b2eb9710b61a93aefb462fed023b662e",
+          "body_hash": "d11ef26f12962742dc8c110bb13745d6a1e885b7a9884854fef26d0f4c3c3687"
+        }
+      }
+    },
+    "invariant.no_store_headers": {
+      "verifier_symbols": {
+        "internal::server::server_test::TestPublishAndServe": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "d1bc818ec3eb8fe8fffa88e213aa678493d4506a552c432884bb110ae9264e06",
+          "body_hash": "311f75e8af265e36f0a32a3c39171b7c5354bc6f3e2e4f821a8b526dc4666c3c"
+        },
+        "test::e2e::update_test::TestUpdatePasswordAndConditionalGet": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "c66dd8e58f070bf22bcddc3d860ebd8933814cf797c792fdf94a37c31281ae65",
+          "body_hash": "e9b54c3a751f1933635317b7e464407dc2c06070ad25cbc65ab16bf67cd9f4f1"
+        }
+      }
+    },
+    "invariant.ownership_masking": {
+      "verifier_symbols": {
+        "internal::pages::pages_test::TestDeleteMasksForeignPageAsNotFound": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "c80cde6cfc782fecca7c74606abe41a306c779b08f74ebc7b066195ff3bbb352",
+          "body_hash": "b4f40a5ed0ae96267ddc78fc32295bd96bcdb789c9710c218e1682388d924377"
+        },
+        "internal::pages::pages_test::TestExpireMasksForeignPageAsNotFound": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "64706adada23c5311af33381c647451308394b0fd17f1b18f1110770dcd91026",
+          "body_hash": "aac59b08445c72d43c4ccf11014c07211c1082103eaf9d711c71899672106589"
+        },
+        "internal::pages::pages_test::TestListVisibility": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "1af4d149dc5eae31773b8c7585053e191fd2c1724585c4f6f445ec1e4c046215",
+          "body_hash": "18834f00f34e6944bdf0824e2cab15ef6516b50a0f79456ccdf1d22f93f81788"
+        },
+        "internal::server::server_test::TestPageManagementHTTP": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "6cdea731940c192c6b6f94457d732e1e0f3b0d484320d216e39dcb6ce104c748",
+          "body_hash": "69fa24af3ecdf13c40569d4fff1e2b8ab6de47d4a1a45e7821f9a07b3b77d4e0"
+        },
+        "test::e2e::manage_test::TestAuthAndOwnership": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "d0209cd3fd4b90d836b3c79426302225b2eb9710b61a93aefb462fed023b662e",
+          "body_hash": "d11ef26f12962742dc8c110bb13745d6a1e885b7a9884854fef26d0f4c3c3687"
+        }
+      }
+    },
+    "invariant.reclaim_policy": {
+      "verifier_symbols": {
+        "internal::store::store_test::TestCreateOrReclaimPage": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "9022cfdf69a7da777bd92c638133c5432b2887e19268ca77e2eb190780b29f46",
+          "body_hash": "3a38a45427a39b86945941c36119c43cb71510f023bf94ce6953aa22800099ec"
+        },
+        "test::e2e::slug_test::TestCustomSlugReuseWithinGrace": {
+          "file": "test/e2e/slug_test.go",
+          "signature_hash": "2935c6c59f771dc07030c7457e212cb6e5226b2cc088319ffcc7c11bc85657e1",
+          "body_hash": "949efd3686419aec3f7c3fbc13fc61bf42efea861012bed664fca26cb75fa4b6"
+        }
+      }
+    },
+    "invariant.update_identity": {
+      "verifier_symbols": {
+        "internal::publish::publish_test::TestUpdateRules": {
+          "file": "internal/publish/publish_test.go",
+          "signature_hash": "6a7396a7e63441dcf8f2155d8025e5b9708401100c3aa62b44be366e46e6b842",
+          "body_hash": "82aeabe55a9fda3e8188abe4be3776e4c23e95e9736f507f026325a1cf5abf72"
+        },
+        "internal::store::store_test::TestUpdatePage": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "c3a5a2fee69cb52181c78fe6d71e73775a29fda15b81839b0b299daf43e0d8bc",
+          "body_hash": "d43023af20f01ebe1e4062905d2e429851503556a7ae3ec6c1ed4d4a3001f54c"
+        },
+        "test::e2e::update_test::TestUpdateKeepsURLAndMetadata": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "8b5fb60fdb8b0939c8efededb40de8c7171759e95847d4e310d5abbe4f787f2c",
+          "body_hash": "0f7d26b991672f0828522eb6faa76f9d2ddce430f43843f62142780863b6cd32"
+        }
+      }
+    },
+    "measure.publish_requests": {
+      "verifier_symbols": {
+        "internal::server::server_test::TestRateLimit": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "8cf936b51a8cb820b40eda8947bb29fbe2407ecdccbedd9e51c6566bfe78f84f",
+          "body_hash": "6aeeaaa7d8a39fa3d46364f4bf28b419551b13e858a929a2111df9f4ca6c0c3e"
+        },
+        "test::e2e::publish_test::TestPublishRateLimit": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "a042c0c014f3662889f0c86b5fb4ffe13629294d83e8fa7eb6f813ca85c146c4",
+          "body_hash": "54d748ba3617d34b4d79e93685db9fcb958a6c313a5c68bfc111e39a9284f97c"
+        }
+      }
+    },
+    "measure.upload_bytes": {
+      "verifier_symbols": {
+        "internal::publish::publish_test::TestHTMLRules": {
+          "file": "internal/publish/publish_test.go",
+          "signature_hash": "db1cab24bbb53b94bb9bce150d01697237067acfd540ff687d967f4c088d1aad",
+          "body_hash": "b67433314daa363b3ed9255ebb49cebdfb1038c3491d996d6de4688f0659bdca"
+        },
+        "internal::server::server_test::TestUploadLimit": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "9306749043479e176096768af373de6fd562e146e73646bfc1a76487b51834b8",
+          "body_hash": "ccd86613c6ec23fe2b9cb341dcd97bf525807775bb740c23d6b3a4dc1de0064f"
+        }
+      }
+    },
+    "operation.auth::generate_credentials": {
+      "signatures": {
+        "internal::auth::auth::HashKey": {
+          "file": "internal/auth/auth.go",
+          "signature_hash": "a23b1636bb9e5515338969f394df458cc36972fbebac880c4ae2d038f07d719e"
+        },
+        "internal::auth::auth::NewAPIKey": {
+          "file": "internal/auth/auth.go",
+          "signature_hash": "0ae1c55b5d9c5fb44d885bfc0c73aa5663bbaff909a876b8c98092ff8aeb2336"
+        },
+        "internal::auth::auth::NewSlug": {
+          "file": "internal/auth/auth.go",
+          "signature_hash": "d24ad1615cbe7486f3d85309dda4a40ec780dcde7b925c432bd4c70320b19dae"
+        }
+      },
+      "verifier_symbols": {
+        "internal::auth::auth_test::TestSlugAndKeyShapes": {
+          "file": "internal/auth/auth_test.go",
+          "signature_hash": "73cda3625b62f69eda26594f0bcaaabb2b059b47eb1fa5d02f7a01b0783e55e2",
+          "body_hash": "a858a1df61f27005ea8679cc948065870f28586d69137f3139446035021651d4"
+        }
+      }
+    },
+    "operation.auth::hash_password": {
+      "signatures": {
+        "internal::auth::auth::HashPassword": {
+          "file": "internal/auth/auth.go",
+          "signature_hash": "68a849de94b69d8dff7dce2709c47aa3cb39c4c32f811c798e7a5c65ac09e8db"
+        },
+        "internal::auth::auth::VerifyPassword": {
+          "file": "internal/auth/auth.go",
+          "signature_hash": "5dbb279e4742d04f48481bbf1d9cb26ea4ea5e54c31895d9eca9768e8b387a6b"
+        }
+      },
+      "verifier_symbols": {
+        "internal::auth::auth_test::TestPasswordHashVerify": {
+          "file": "internal/auth/auth_test.go",
+          "signature_hash": "4640e70963476fa16a604b4861b6b92de05769589615673bd09b2681df5754f3",
+          "body_hash": "fcc597d205ad66a0faf07d679d1fc94251cafec3f6f5874564cf46b055d4d75f"
+        }
+      }
+    },
+    "operation.auth::sign_session": {
+      "signatures": {
+        "internal::auth::auth::CookieExpiry": {
+          "file": "internal/auth/auth.go",
+          "signature_hash": "440b71240351091bb7f4b473090ae012337412649df74d0efba8cee693b987ca"
+        },
+        "internal::auth::auth::Signer::Sign": {
+          "file": "internal/auth/auth.go",
+          "signature_hash": "1c5c4d891c80dbbbd831068ffe47965a99d25cd15eea7aa11052a6d087f29589"
+        },
+        "internal::auth::auth::Signer::Verify": {
+          "file": "internal/auth/auth.go",
+          "signature_hash": "a465f09a6184f97f5f6b338d25a5df0e3fd537f1e06e6498701836bbc82f9b0c"
+        }
+      },
+      "verifier_symbols": {
+        "internal::auth::auth_test::TestSignerBindsSlugAndExpiry": {
+          "file": "internal/auth/auth_test.go",
+          "signature_hash": "f4d7abb01a80f24afdda00ccd67aafea42c24c402dfd6a0e5291efb8861fd354",
+          "body_hash": "7b7ee935c383b88d75efd5076991eb0bc0e1221b0aa43ff1aadb5042d25fe077"
+        }
+      }
+    },
+    "operation.auth::validate_slug": {
+      "signatures": {
+        "internal::auth::auth::IsReservedSlug": {
+          "file": "internal/auth/auth.go",
+          "signature_hash": "9542d6cc75762241ecf6bcaf00f4b19a0be798f785e1fb67faea6ba2b03aedf8"
+        },
+        "internal::auth::auth::ValidSlug": {
+          "file": "internal/auth/auth.go",
+          "signature_hash": "31db4961f68377d92144105f9e4341efff80712e646de383cc81e13c049327bf"
+        }
+      },
+      "verifier_symbols": {
+        "internal::auth::auth_test::TestReservedSlugs": {
+          "file": "internal/auth/auth_test.go",
+          "signature_hash": "42af8ec4fa7c8f348007f62be04b8a4e5ffc588eb603113fcb5340afd14c0229",
+          "body_hash": "0aea758862962e177761e4f87dafa6fb424e1ce9fef51801be7e13995ee06d7b"
+        },
+        "internal::auth::auth_test::TestValidSlug": {
+          "file": "internal/auth/auth_test.go",
+          "signature_hash": "da1831e44b0eb47535a822e05a94b5ff8365a726b30c7a7e2289b5f48e198c5d",
+          "body_hash": "e5c8c50b5e3deecfdd271632077d95bb1d5d929af3351ba5e51e0b1be21af91c"
+        }
+      }
+    },
+    "operation.cli::admin_commands": {
+      "signatures": {
+        "internal::cli::cli::cmdAdmin": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "ba7545776d4ab5fe67b28063d8cb7582ddb157841651ea32f2bdc59287042d6f"
+        },
+        "internal::cli::cli::cmdAdminCleanup": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "1d5c60aec059f871d624008f513e27e4c1efc81df554ee6570d2d67c928f4d24"
+        },
+        "internal::cli::cli::cmdAdminKey": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "f2444f0add658e09d5112b690185148423b2db70e548c0584c49ee54e3d4e8b3"
+        },
+        "internal::cli::cli::cmdAdminStats": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "f5327c7273115ce7b965b9c597909c7b371a2f358a5ee4145bfa110d4daf62ce"
+        }
+      },
+      "verifier_symbols": {
+        "test::e2e::manage_test::TestStatsAndKeys": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "cbf2eff21d21c9da448b4020c0a7f78023b6003452192d925c98347c09af7c6d",
+          "body_hash": "f8a9c1ac36980c2df4ed7a706b475f38a594f17ef7520fde0d31c25bc35eda45"
+        }
+      }
+    },
+    "operation.cli::config_commands": {
+      "signatures": {
+        "internal::cli::cli::cmdConfig": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "878d2d26c44af7da0e5878580b49cff915dfcccdd44a3764dd61fe19deb57ca9"
+        },
+        "internal::cli::config::clientConfigPath": {
+          "file": "internal/cli/config.go",
+          "signature_hash": "a11af26720a1c304b2de332b73db1c1dcad214f608c1dc52ed551d6f9feba8e5"
+        },
+        "internal::cli::config::loadClientConfig": {
+          "file": "internal/cli/config.go",
+          "signature_hash": "3fe97b1938a67d423e275a782cc1a6d6f68e65de81850528399c403c399b3941"
+        },
+        "internal::cli::config::maskKey": {
+          "file": "internal/cli/config.go",
+          "signature_hash": "4887f4b356da6534372f47cf939f59c8dfc3e350486a2ecc3a8e73e9fcc41e6c"
+        },
+        "internal::cli::config::saveClientConfig": {
+          "file": "internal/cli/config.go",
+          "signature_hash": "b5a18165cf0731f05414c27e351fcf22f727c6a457ac5581fbe986e31695305f"
+        }
+      },
+      "verifier_symbols": {
+        "internal::cli::cli_test::TestMaskKey": {
+          "file": "internal/cli/cli_test.go",
+          "signature_hash": "f68d6008a58ff96621d699cfb9c5b6506b1b3659e26ba9fb410a6242e9c97361",
+          "body_hash": "3b9103c860b1f78b0cc75ab4b84f00ec7a29b857c0b2bb40932cdf30fd3b1309"
+        },
+        "internal::cli::cli_test::TestResolveAPIKeyFallsBackToAdminEnv": {
+          "file": "internal/cli/cli_test.go",
+          "signature_hash": "9ecd6df57b40c9dfa578387e071df5dab7ef7274d471a0077e108e0e3d17ad69",
+          "body_hash": "ae29a4728c6ffd71e19e19f48e60c8caf440d97220c90a5edb71779f3b434a87"
+        },
+        "internal::cli::cli_test::TestResolveAPIKeyPrefersConfigPublisherOverAdminEnv": {
+          "file": "internal/cli/cli_test.go",
+          "signature_hash": "293adc555dbef47abbd45a2ea277aa9ea5d560f4dc5082bd1d1c3460d1889055",
+          "body_hash": "f59472c66aee76f7d45b372b611fe5c971c0ae7181afb2c09bf2dba9f4ed3e75"
+        },
+        "test::e2e::manage_test::TestConfigCommands": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "f6f733c48251cb3f7f91fa7abfeddde83bb14366f7246295254f8a013ed71c00",
+          "body_hash": "ed1af91fb6329a3d24120c7737cfb41fd35aca7f300a71d02da9ea174caf5a22"
+        }
+      }
+    },
+    "operation.cli::manage_commands": {
+      "signatures": {
+        "internal::cli::cli::browserCommand": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "bf5b92caa364ff42af9baed8909519e4310301c6701eba75afb57dc8a809ab6b"
+        },
+        "internal::cli::cli::cmdDelete": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "312b42ab32c35bb9bf7439e6ca22c1dd480192f58f958d3665d677b41018a7de"
+        },
+        "internal::cli::cli::cmdExpire": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "a9b0807294980de8225529a2b126d7f27a49d3c06646c8adef826641d667f403"
+        },
+        "internal::cli::cli::cmdList": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "fbcac941ddab45fb33107aa11f1e2d3e804d0d005d866ef0581d1c6dc2d27210"
+        },
+        "internal::cli::cli::cmdOpen": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "2762d7e4b68c7db655d92f0ff96c04ba16e2c5ca6c22f8d44b34727865e959c1"
+        },
+        "internal::cli::cli::pageExpires": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "bc0a7aeafca2dcd4a0f751507824e446063e4499b5596faed1b454fc2fd56c6b"
+        },
+        "internal::cli::cli::pageState": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "c108d53cff18382f7a1ce6451c3a5874eed07f05a12c8ff4cde66d4f23c9be3d"
+        },
+        "internal::cli::cli::tableCell": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "cf30aa8af22ac9008a553f87549dc9b7ce57c18af492ac5d680400421e5a516f"
+        }
+      },
+      "verifier_symbols": {
+        "internal::cli::cli_test::TestPageState": {
+          "file": "internal/cli/cli_test.go",
+          "signature_hash": "729682d6c3bb62c3b17d2a6b27412b5283e63b5a799648ad9dd9cc8db979abea",
+          "body_hash": "dfef19c2920d4f17a6987952579b8b6f56ef85c5b8fb9f8b4d2ab548725d9a01"
+        },
+        "internal::cli::cli_test::TestTableCell": {
+          "file": "internal/cli/cli_test.go",
+          "signature_hash": "4f4525cb4ce704674872218807f470c2d8e9f9faa68bfd42fe4301a0fd270aed",
+          "body_hash": "f9fc184955c93ec5b7d7b7ec5dab46db39591f9864b256c84b5a3641e7d8f90c"
+        },
+        "internal::cli::open_test::TestOpenServerError": {
+          "file": "internal/cli/open_test.go",
+          "signature_hash": "a9ae82f5d494cf58971d39526c32441ffe74d5e455498523184633ac41de93ee",
+          "body_hash": "30a5d0d9e947f374de668a69da81a554482691e8669778161c0386d214911844"
+        },
+        "test::e2e::manage_test::TestListOutputAndPagination": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "97d3b00df9a1fcbadefc21e1a83f6522f20d3fa6e11c1c68f5748e2bac195cfe",
+          "body_hash": "0cb8a829504b363445de42abf80e3264dcbc6beaa956c90ba7a12d1dd08c9e82"
+        },
+        "test::e2e::manage_test::TestOpenCommand": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "b298fe0c59c7df393bf4587a42927ac6175284e4ea2fe2d40557e0d393a47355",
+          "body_hash": "57c504c1922f893384354852783cd16a1360b979c2bb54d9e86ff59139c5b57e"
+        },
+        "test::e2e::publish_test::TestExpireCommand": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "de0205f9bb689bee34a9a01bf0df6a17ce59013e1b3a51a8b3b06157962342ae",
+          "body_hash": "185657142fd6576d82ed479dd95019dfb5eea88ca340b99b26d155e59176b195"
+        }
+      }
+    },
+    "operation.cli::publish_command": {
+      "signatures": {
+        "internal::cli::cli::cmdPublish": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "f910c2b7ad83ca10f2123d4f67b7408a16163fb1398294db0ef9d4b78f766ed3"
+        },
+        "internal::cli::cli::parseTTL": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "caec02faf0ce3365b53efd22ee937fb991ee80a1498bed4b661f88b246a47ae1"
+        },
+        "internal::cli::cli::readHTML": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "9b973f649b6f44b0d82fb5ce673fe31343fd9137c375fffa046228b3bf1d6c33"
+        }
+      },
+      "verifier_symbols": {
+        "internal::cli::cli_test::TestParseTTL": {
+          "file": "internal/cli/cli_test.go",
+          "signature_hash": "425436f5013067b8440e960a15adfa8564bf1b9a55ca25d7385900d8c5cd1f03",
+          "body_hash": "1ae9886aa141f976425b385b869ad9abf070a21c8f17af58e9da22e48fa6e7e6"
+        },
+        "test::e2e::publish_test::TestPublishFileStdoutAndPage": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "8f7aa8de9b929625459ffa67b1a1e0b6230f4c518a83560b55d9184e73ecd09e",
+          "body_hash": "cc7aedd99b4ee3097722baf68bcd254bae7321d49cf373798a5c588bfab3f1fd"
+        },
+        "test::e2e::publish_test::TestPublishJSON": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "8ef4c85cf16c430dccb0eef6c752836c87a8dbd1ca2e770f3ac7813a4c9dbba6",
+          "body_hash": "9274da29f8e3ed3c7687899c1767444c60e59befce9f2e28a990b7c4072b17b9"
+        },
+        "test::e2e::publish_test::TestPublishPassword": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "f107e58d1b806ca2232e9604908414a70f57592420b117164295c922a85f6546",
+          "body_hash": "8b8dd41e309bc853ff201792b276aeb94f40f1ed09ea4179f1f24bb6912ba271"
+        },
+        "test::e2e::publish_test::TestPublishPermanent": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "15a9d58119038ad154ee8b46285d0878bed98d38364afc6838e22c57fa807347",
+          "body_hash": "1ce21afbf8315c1cdc6c1d6bae69afc5af2f6d290123c3057f509994adb13ccd"
+        },
+        "test::e2e::publish_test::TestPublishQRCode": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "e75b535c836ac71c1cfada9de4f83eb2a65bcc428809eeb67645883909f3ef76",
+          "body_hash": "b1c7b74fad06272ffa1d6f1fec542c3d710c3b55910c93c570d263a0ac63859a"
+        },
+        "test::e2e::publish_test::TestPublishRateLimit": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "a042c0c014f3662889f0c86b5fb4ffe13629294d83e8fa7eb6f813ca85c146c4",
+          "body_hash": "54d748ba3617d34b4d79e93685db9fcb958a6c313a5c68bfc111e39a9284f97c"
+        },
+        "test::e2e::publish_test::TestPublishStdinAndTitle": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "948e55324f38566603ecd00c2bac0251604f8769287daf36f80984fcd6e8e502",
+          "body_hash": "9ffd0f6d2d4092a03f11fc70371e695eb5e6ee7aa11bc365aa14882ed2dbbf9e"
+        },
+        "test::e2e::publish_test::TestPublishTTL": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "07e18eb9d8146e4068fc00442ed87eee4e86a4bd466bdbae4a39838e902bf50e",
+          "body_hash": "7e6a499be0d69075d003f2ad7ebf184e2e0f261a7c3f53bb289f34d4259d4cf7"
+        },
+        "test::e2e::publish_test::TestPublishValidation": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "4967b3c25104754b6d18a9826cad632e4bf1d82c58976390806cf34d3328a799",
+          "body_hash": "3d4f4528220127a305839913342a86e9ff4c1e0acce7237ed40d53a36690a032"
+        },
+        "test::e2e::slug_test::TestCustomSlugLifecycle": {
+          "file": "test/e2e/slug_test.go",
+          "signature_hash": "eed712e34234bca61e2fde8039e40f68bcbf60c112c630fba68a3ddc4be04f99",
+          "body_hash": "c33c399b30bc46527d3df3e6c83324d32c64ff92aa3631374f5e63039f49f63e"
+        },
+        "test::e2e::slug_test::TestCustomSlugValidation": {
+          "file": "test/e2e/slug_test.go",
+          "signature_hash": "2fd8a93941b2d25f6c3642cbe9ef7d8b4a5180809080dcadec362f9e63f3a3cd",
+          "body_hash": "74d494caa3633edcba79d5b865871d5275c45e70244ee4de150ba4b1c76d6849"
+        },
+        "test::e2e::slug_test::TestDefaultSlugRemainsRandom": {
+          "file": "test/e2e/slug_test.go",
+          "signature_hash": "56a74c4a52cc6f6363976a3fc95f66f094f7a250042606b56c3d86d708de69fb",
+          "body_hash": "80f7fd0bf59429508259bbd15cec660311fe3f98e423f600fbb5902e173c8f14"
+        }
+      }
+    },
+    "operation.cli::run": {
+      "signatures": {
+        "internal::cli::cli::Run": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "b0c9e53fd00844d67ed57a65d55a06ffccf43c0995a157c12eac8497bfa5b3f6"
+        },
+        "internal::cli::cli::parseFlags": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "ce9aa571362a343fd89a00f3fe055dedd7c353ed7859b7b525ace871e87d6803"
+        },
+        "internal::cli::cli::printUsage": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "84bb6913e976ec9b7ef4efd5814e5cc9a7e81b0de86f3ea69720d1abaa9d30e6"
+        }
+      },
+      "verifier_symbols": {
+        "internal::cli::cli_test::TestParseFlagsInterspersed": {
+          "file": "internal/cli/cli_test.go",
+          "signature_hash": "ba77b24ef5c63fbcd8edd038b2dea41fad8192f193144fd771adddb709197fc8",
+          "body_hash": "6cb36bc027847a33f574a6a7ed695314fd16b4be838cf6823f60a9d76ed143fb"
+        },
+        "test::e2e::manage_test::TestServerUnavailable": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "0ffcb3f0f66787b4600da132eda295fe05599f49eacb3e93004e48168ea85e4b",
+          "body_hash": "882ea1dde3464d09f5ac72fb02f8021b8232e0f3badb1d755a07db0883ad69ef"
+        }
+      }
+    },
+    "operation.cli::server_commands": {
+      "signatures": {
+        "internal::cli::cli::cmdInitServer": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "52ccf63642970ce4b4209235fd68941449e11f37dc32fed732d1ac78b6e187e3"
+        },
+        "internal::cli::cli::cmdServe": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "cd517af0d098592ba406e5a87db40851ae69c073ce292ec870238474ea3a357e"
+        }
+      },
+      "verifier_symbols": {
+        "test::e2e::lifecycle_test::TestGracefulShutdown": {
+          "file": "test/e2e/lifecycle_test.go",
+          "signature_hash": "3e13c60da58a6ead34e4bf4a08641f993c0230086c4c6fa9c775a49df4f7c4ea",
+          "body_hash": "8cdc9d3983ecc7fe209737ee37d35453a0d46d0ca0a1db196ae6852a29607eb5"
+        },
+        "test::e2e::lifecycle_test::TestInitServerWritesPrivateConfig": {
+          "file": "test/e2e/lifecycle_test.go",
+          "signature_hash": "0b073ab2fc262b9725e4e01b6c377e304287b6dfda23a1ee04fb017b282aa644",
+          "body_hash": "d6bb0333922b4d1db24e281f47144c8ab8ca6dea485204ec8b42f1491a154b19"
+        },
+        "test::e2e::lifecycle_test::TestPagePersistsAcrossRestart": {
+          "file": "test/e2e/lifecycle_test.go",
+          "signature_hash": "74dc559e5a47da50b7d5939357cb55122e34ad154c23866ec238e2fff70d241e",
+          "body_hash": "a6718f004d3b08c2e9cf876f19010057ccb4d53af8265e9101b8748608eea40f"
+        },
+        "test::e2e::lifecycle_test::TestServeHealthRobotsAndSecurityHeaders": {
+          "file": "test/e2e/lifecycle_test.go",
+          "signature_hash": "26201d956fba5dca5bbc1514075921b292281fd18f70389be6aa939af0f9fa89",
+          "body_hash": "2aa19fefd4243ab22b7b2c43b2e734bbd343c779a4a071a1453b2acc82d61264"
+        },
+        "test::e2e::lifecycle_test::TestServeWithoutConfigFails": {
+          "file": "test/e2e/lifecycle_test.go",
+          "signature_hash": "6e26cdd97f47af7b61d83ccfadff4524a163c94e65d0f79a2d14127a1616180b",
+          "body_hash": "15fd62e4513ab4339152824b8e3dd7252a68d8aaf6754db2a96517e0117aaa83"
+        }
+      }
+    },
+    "operation.cli::update_command": {
+      "signatures": {
+        "internal::cli::cli::cmdUpdate": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "58d7f34f83b92475924a9339022cc0c134589970cca155b58a057f47c0a360f2"
+        },
+        "internal::cli::cli::parsePageRef": {
+          "file": "internal/cli/cli.go",
+          "signature_hash": "77fa26d2fcff2541c763952151124b100345000cc86dc9dc5013060d7c16d450"
+        }
+      },
+      "verifier_symbols": {
+        "internal::cli::cli_test::TestParsePageRef": {
+          "file": "internal/cli/cli_test.go",
+          "signature_hash": "d1fc644ad8ace06d672588a68140df11a437ceb180128b73879f4c87ddb7162e",
+          "body_hash": "bdb6719c3367308cd551a5002f1efea1f9eef30ee3f0bfc6636ef9b8b96c4c3f"
+        },
+        "test::e2e::update_test::TestUpdateKeepsURLAndMetadata": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "8b5fb60fdb8b0939c8efededb40de8c7171759e95847d4e310d5abbe4f787f2c",
+          "body_hash": "0f7d26b991672f0828522eb6faa76f9d2ddce430f43843f62142780863b6cd32"
+        },
+        "test::e2e::update_test::TestUpdateOwnershipAndExpiry": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "124dc694f64bc6bd8b2a36f848b8dbe98419dcf9e64b8380afcc9845c9dcc0ed",
+          "body_hash": "0a63361104c823597a029b3f9fd03012509e1d268c7a9d98cab62098f1b7c06b"
+        },
+        "test::e2e::update_test::TestUpdateTitleTTLAndPermanent": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "9ade23a8e56216e894016e9361a88973149b84c489dc0a38bd434bc5adef4a54",
+          "body_hash": "2a8b1deae5359f41242da08085b83df93dd0c4a3fa7800b7610b5a24d1ef3935"
+        },
+        "test::e2e::update_test::TestUpdateValidation": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "e831711fe657719400450a97b8315f81c2d20568cdd7f8fca829937f63fa51e6",
+          "body_hash": "c03f1409cdaeec7f8918547dac8c5f31c83d06906a55d0d977e1ecead87e73be"
+        }
+      }
+    },
+    "operation.cli_entry::main": {
+      "signatures": {
+        "cmd::flyer::main::main": {
+          "file": "cmd/flyer/main.go",
+          "signature_hash": "02f1b5e0e90987a0c433508b5ff5afec04f34ae74ca51ab34180d497a4a95a95"
+        }
+      },
+      "verifier_symbols": {
+        "test::e2e::publish_test::TestPublishFileStdoutAndPage": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "8f7aa8de9b929625459ffa67b1a1e0b6230f4c518a83560b55d9184e73ecd09e",
+          "body_hash": "cc7aedd99b4ee3097722baf68bcd254bae7321d49cf373798a5c588bfab3f1fd"
+        }
+      }
+    },
+    "operation.client::admin_api": {
+      "signatures": {
+        "internal::client::client::Client::Cleanup": {
+          "file": "internal/client/client.go",
+          "signature_hash": "139776c55244feece63d89d134f18c7c343b48e7ca47e897d09ba12f539bacce"
+        },
+        "internal::client::client::Client::CreateKey": {
+          "file": "internal/client/client.go",
+          "signature_hash": "8772b535095ed1c17a220689a5fdaf1ce261485a72997e0a133494351aea6f0c"
+        },
+        "internal::client::client::Client::ListKeys": {
+          "file": "internal/client/client.go",
+          "signature_hash": "2877765b8c64d2588330a39fa8a80e8a1b737af02face6264d6a8d89af837862"
+        },
+        "internal::client::client::Client::RevokeKey": {
+          "file": "internal/client/client.go",
+          "signature_hash": "08af1835c1f6c7f7136dafd5b187551b958d59d88aecbaee635be26e957d62d9"
+        },
+        "internal::client::client::Client::Stats": {
+          "file": "internal/client/client.go",
+          "signature_hash": "3ae2c22ffc4646b2e019fbf1f7a45db4a48391b5e967dfb27b4988bbb4b176c7"
+        }
+      },
+      "verifier_symbols": {
+        "test::e2e::manage_test::TestStatsAndKeys": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "cbf2eff21d21c9da448b4020c0a7f78023b6003452192d925c98347c09af7c6d",
+          "body_hash": "f8a9c1ac36980c2df4ed7a706b475f38a594f17ef7520fde0d31c25bc35eda45"
+        }
+      }
+    },
+    "operation.client::manage_pages": {
+      "signatures": {
+        "internal::client::client::Client::DeletePage": {
+          "file": "internal/client/client.go",
+          "signature_hash": "4ee86b5ddb7bbae33658afb01c6416ceb93024f025afe785730a26bd77927f71"
+        },
+        "internal::client::client::Client::ExpirePage": {
+          "file": "internal/client/client.go",
+          "signature_hash": "76973a166faedc19deff987ceb915181be6993b9f7bd91866ee4f0a7b1e80b4c"
+        },
+        "internal::client::client::Client::ListPages": {
+          "file": "internal/client/client.go",
+          "signature_hash": "66b5d5fac77fa2c457cb67d682cfc0aa93392499dfb9b707507d187c2940c903"
+        },
+        "internal::client::client::Client::PageStatus": {
+          "file": "internal/client/client.go",
+          "signature_hash": "67ad12d6a876dff7c94fcf029e7de478b71c7fba4d08773aa86f155e784b83e3"
+        },
+        "internal::client::client::Client::PageURL": {
+          "file": "internal/client/client.go",
+          "signature_hash": "86decb570eeffc4fea0f13a6955f3729e95355a630a207fcb4c4d7904b116ee2"
+        }
+      },
+      "verifier_symbols": {
+        "test::e2e::manage_test::TestListOutputAndPagination": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "97d3b00df9a1fcbadefc21e1a83f6522f20d3fa6e11c1c68f5748e2bac195cfe",
+          "body_hash": "0cb8a829504b363445de42abf80e3264dcbc6beaa956c90ba7a12d1dd08c9e82"
+        },
+        "test::e2e::manage_test::TestOpenCommand": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "b298fe0c59c7df393bf4587a42927ac6175284e4ea2fe2d40557e0d393a47355",
+          "body_hash": "57c504c1922f893384354852783cd16a1360b979c2bb54d9e86ff59139c5b57e"
+        },
+        "test::e2e::publish_test::TestExpireCommand": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "de0205f9bb689bee34a9a01bf0df6a17ce59013e1b3a51a8b3b06157962342ae",
+          "body_hash": "185657142fd6576d82ed479dd95019dfb5eea88ca340b99b26d155e59176b195"
+        }
+      }
+    },
+    "operation.client::publish_page": {
+      "signatures": {
+        "internal::client::client::Client::Publish": {
+          "file": "internal/client/client.go",
+          "signature_hash": "323c4fca081c715ce1031126f9d7b790d3e68c8fad7101894da62781d62d4ee5"
+        }
+      },
+      "verifier_symbols": {
+        "test::e2e::publish_test::TestPublishFileStdoutAndPage": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "8f7aa8de9b929625459ffa67b1a1e0b6230f4c518a83560b55d9184e73ecd09e",
+          "body_hash": "cc7aedd99b4ee3097722baf68bcd254bae7321d49cf373798a5c588bfab3f1fd"
+        },
+        "test::e2e::slug_test::TestCustomSlugLifecycle": {
+          "file": "test/e2e/slug_test.go",
+          "signature_hash": "eed712e34234bca61e2fde8039e40f68bcbf60c112c630fba68a3ddc4be04f99",
+          "body_hash": "c33c399b30bc46527d3df3e6c83324d32c64ff92aa3631374f5e63039f49f63e"
+        }
+      }
+    },
+    "operation.client::request": {
+      "signatures": {
+        "internal::client::client::Client::do": {
+          "file": "internal/client/client.go",
+          "signature_hash": "b76830eecb8572733853e8ba8456fb5c175f21a5003a98e58e0f93fcb663c972"
+        },
+        "internal::client::client::Error::Error": {
+          "file": "internal/client/client.go",
+          "signature_hash": "3ff2805adaaf146987ff54041b1b0c4b6287bed3a489baa902ef5813da49ae69"
+        }
+      },
+      "verifier_symbols": {
+        "test::e2e::manage_test::TestAuthAndOwnership": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "d0209cd3fd4b90d836b3c79426302225b2eb9710b61a93aefb462fed023b662e",
+          "body_hash": "d11ef26f12962742dc8c110bb13745d6a1e885b7a9884854fef26d0f4c3c3687"
+        },
+        "test::e2e::manage_test::TestServerUnavailable": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "0ffcb3f0f66787b4600da132eda295fe05599f49eacb3e93004e48168ea85e4b",
+          "body_hash": "882ea1dde3464d09f5ac72fb02f8021b8232e0f3badb1d755a07db0883ad69ef"
+        }
+      }
+    },
+    "operation.client::update_page": {
+      "signatures": {
+        "internal::client::client::Client::Update": {
+          "file": "internal/client/client.go",
+          "signature_hash": "f8d5a72b27163f6fec27ad763e28997ece4d45b70bc33bc81ca75d115a5ade33"
+        }
+      },
+      "verifier_symbols": {
+        "test::e2e::update_test::TestUpdateKeepsURLAndMetadata": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "8b5fb60fdb8b0939c8efededb40de8c7171759e95847d4e310d5abbe4f787f2c",
+          "body_hash": "0f7d26b991672f0828522eb6faa76f9d2ddce430f43843f62142780863b6cd32"
+        }
+      }
+    },
+    "operation.config::load_config": {
+      "signatures": {
+        "internal::config::config::Config::Validate": {
+          "file": "internal/config/config.go",
+          "signature_hash": "d3363cc726bed3c204bda6bfc8848c278df6d376d19d564700fb6ef3e9f24126"
+        },
+        "internal::config::config::Load": {
+          "file": "internal/config/config.go",
+          "signature_hash": "df0d6ead6213e3380da2d55918763e6db9d4ff03967033fe3588d2bc47dd65e4"
+        },
+        "internal::config::config::applyDefaults": {
+          "file": "internal/config/config.go",
+          "signature_hash": "9f8c43c1bec4fca2a57fa4e2f38b32375b05c8f6447916adfd55fea9d4628adc"
+        }
+      },
+      "verifier_symbols": {
+        "internal::config::config_test::TestWriteNewAndLoad": {
+          "file": "internal/config/config_test.go",
+          "signature_hash": "4dd3e394da0e992534f907e87bb3c540828b71f809e5f4185b3d02b81e7eda7d",
+          "body_hash": "5b39bf40db48a4cf9edb0ab2938bd25909c3d698ffefcbcf4aa4f435ab04fdb2"
+        },
+        "test::e2e::lifecycle_test::TestServeWithoutConfigFails": {
+          "file": "test/e2e/lifecycle_test.go",
+          "signature_hash": "6e26cdd97f47af7b61d83ccfadff4524a163c94e65d0f79a2d14127a1616180b",
+          "body_hash": "15fd62e4513ab4339152824b8e3dd7252a68d8aaf6754db2a96517e0117aaa83"
+        }
+      }
+    },
+    "operation.config::write_new_config": {
+      "signatures": {
+        "internal::config::config::RandomToken": {
+          "file": "internal/config/config.go",
+          "signature_hash": "c2d5a2d0deea34d362d90af8e682ee161d217806a370e6e69fa75d24bab6b479"
+        },
+        "internal::config::config::WriteNew": {
+          "file": "internal/config/config.go",
+          "signature_hash": "c5f863ca4f41ec009751a2e6a5bd8e0c496a3ee81a6ac18281c3c3bce41e9cb7"
+        }
+      },
+      "verifier_symbols": {
+        "internal::config::config_test::TestWriteNewAndLoad": {
+          "file": "internal/config/config_test.go",
+          "signature_hash": "4dd3e394da0e992534f907e87bb3c540828b71f809e5f4185b3d02b81e7eda7d",
+          "body_hash": "5b39bf40db48a4cf9edb0ab2938bd25909c3d698ffefcbcf4aa4f435ab04fdb2"
+        },
+        "test::e2e::lifecycle_test::TestInitServerWritesPrivateConfig": {
+          "file": "test/e2e/lifecycle_test.go",
+          "signature_hash": "0b073ab2fc262b9725e4e01b6c377e304287b6dfda23a1ee04fb017b282aa644",
+          "body_hash": "d6bb0333922b4d1db24e281f47144c8ab8ca6dea485204ec8b42f1491a154b19"
+        }
+      }
+    },
+    "operation.pages::delete_page": {
+      "signatures": {
+        "internal::pages::pages::Manager::Delete": {
+          "file": "internal/pages/pages.go",
+          "signature_hash": "415414397d216d8f6e378f8e96a9231c58dfc1037d50c18195d7169e8fbc19d0"
+        }
+      },
+      "verifier_symbols": {
+        "internal::pages::pages_test::TestDeleteAdminCanManageAnyPage": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "a6e6216d9ca402dad7cca02736e81da16b1685ce35f6cbe99a4d5755fb862339",
+          "body_hash": "98896c61e361b000ea42c7aa60cb7f71f92331436650aeb22957b883d6d8b93f"
+        },
+        "internal::pages::pages_test::TestDeleteMasksForeignPageAsNotFound": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "c80cde6cfc782fecca7c74606abe41a306c779b08f74ebc7b066195ff3bbb352",
+          "body_hash": "b4f40a5ed0ae96267ddc78fc32295bd96bcdb789c9710c218e1682388d924377"
+        },
+        "internal::pages::pages_test::TestDeletePage": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "6800fb3e433f2ba285ac81c5a2cb5d8ff6283401a682774fb54b1193ae5a9296",
+          "body_hash": "67960434bda2f906a5479d918d558cb73cdbfa487463b0c77b82b15f8b86a96b"
+        },
+        "internal::pages::pages_test::TestDeleteStoreErrorModes": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "fe202b0b971c5b30d77435cdc450875a5c81e627b09bdc1211e212f457c8825e",
+          "body_hash": "30d5ed78126b4393dd6bc55a31ddab7a314d9767de038f1721908d5126e2bd33"
+        },
+        "internal::pages::pages_test::TestDeleteUnknownOrInvalidSlug": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "3c383c5e958a9d1838679a4e3bf211ff892978d31e24afa7bc578aaa48bb616d",
+          "body_hash": "8122b6c280a3ba93c3b012981694731962a6eef4f41c6c703330542687413af9"
+        }
+      }
+    },
+    "operation.pages::expire_page": {
+      "signatures": {
+        "internal::pages::pages::Manager::Expire": {
+          "file": "internal/pages/pages.go",
+          "signature_hash": "e2d1d7ac54ab49992fe8d15f25a95870f1335de7e71487a8594351a744c8dfc7"
+        },
+        "internal::pages::pages::Manager::authorize": {
+          "file": "internal/pages/pages.go",
+          "signature_hash": "1fb416ea11b77b508c3f93a1550cf6e1e4bf91b7aae81f9ff0b17e72ff38b1db"
+        },
+        "internal::pages::pages::canManage": {
+          "file": "internal/pages/pages.go",
+          "signature_hash": "356f75186cb44030c2cb23d1b32ee1aeafd99c5efddad8d467afc0d8055a133e"
+        }
+      },
+      "verifier_symbols": {
+        "internal::pages::pages_test::TestExpireAdminCanManageAnyPage": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "9694d6401ed044562327b3c48962d9e07af58c880a96390b59551be7b9d52c1e",
+          "body_hash": "fd116f67b1e713ebafb78f215d59551dd2be3cb27120e6eda63e4f824daf6e96"
+        },
+        "internal::pages::pages_test::TestExpireMasksForeignPageAsNotFound": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "64706adada23c5311af33381c647451308394b0fd17f1b18f1110770dcd91026",
+          "body_hash": "aac59b08445c72d43c4ccf11014c07211c1082103eaf9d711c71899672106589"
+        },
+        "internal::pages::pages_test::TestExpirePage": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "cfb41a3d0997db4becb4efcb9b581973a98bb19534504b7f2096fefea251145f",
+          "body_hash": "0135b3262f359f9678c72e3d1e053222df713b3c6226ba08bcfe99b2e6d1bfec"
+        },
+        "internal::pages::pages_test::TestExpireStoreErrorModes": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "666ebf360471508d9dd8fd725a2a78242a57940326d3598ca7005de70f8cab59",
+          "body_hash": "717a3daf8f34480cf075aa4cb6f69115586b52ad9f0370a16e3c112ea6b04e61"
+        },
+        "internal::pages::pages_test::TestExpireUnknownOrInvalidSlug": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "c8667cf82f58ef701aef47d07af173a71632a74758ea0f4320193f0199938bdf",
+          "body_hash": "0a22987d4edf7833a0788e35c1690fd029212b05c5ee13ed8ecd16d53c3df683"
+        }
+      }
+    },
+    "operation.pages::list_pages": {
+      "signatures": {
+        "internal::pages::pages::Manager::List": {
+          "file": "internal/pages/pages.go",
+          "signature_hash": "d9a52c40fcb0091856ae03c4388caca4d81cc1ec952e5ebaa0425e3baaa0815c"
+        },
+        "internal::pages::pages::Manager::wirePage": {
+          "file": "internal/pages/pages.go",
+          "signature_hash": "45f596addf2f6ad8d659f3ed3358b36c0fa59ee35cb6b21a90b22e3367f4beeb"
+        }
+      },
+      "verifier_symbols": {
+        "internal::pages::pages_test::TestListMapsPagesToWireTypes": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "257847d91e132515fea6468a262b9e5a8a5750a6a52637d92be4baf7526ce3cf",
+          "body_hash": "216e606409bbf6d26e4b4e1d6a600bea16fdf56cca82dbd34d9bfc541bb5037a"
+        },
+        "internal::pages::pages_test::TestListStoreError": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "afb81078be018b6dcf46bdcdbdb193a33038d7aafd609541812d7a5fdb273826",
+          "body_hash": "5f88f83714d9a14f6fa493aba95c2c680466820bd31819a3a5989f0868dd51b1"
+        },
+        "internal::pages::pages_test::TestListVisibility": {
+          "file": "internal/pages/pages_test.go",
+          "signature_hash": "1af4d149dc5eae31773b8c7585053e191fd2c1724585c4f6f445ec1e4c046215",
+          "body_hash": "18834f00f34e6944bdf0824e2cab15ef6516b50a0f79456ccdf1d22f93f81788"
+        },
+        "test::e2e::manage_test::TestAuthAndOwnership": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "d0209cd3fd4b90d836b3c79426302225b2eb9710b61a93aefb462fed023b662e",
+          "body_hash": "d11ef26f12962742dc8c110bb13745d6a1e885b7a9884854fef26d0f4c3c3687"
+        },
+        "test::e2e::manage_test::TestListOutputAndPagination": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "97d3b00df9a1fcbadefc21e1a83f6522f20d3fa6e11c1c68f5748e2bac195cfe",
+          "body_hash": "0cb8a829504b363445de42abf80e3264dcbc6beaa956c90ba7a12d1dd08c9e82"
+        }
+      }
+    },
+    "operation.pages::load_page": {
+      "signatures": {
+        "internal::pages::pages::Manager::Load": {
+          "file": "internal/pages/pages.go",
+          "signature_hash": "44cdcba0fc3d6e7395658197efae76789e6ef07c3ddfcd6f898ca25f6cc24492"
+        }
+      },
+      "verifier_symbols": {
+        "test::e2e::slug_test::TestCustomSlugConflict": {
+          "file": "test/e2e/slug_test.go",
+          "signature_hash": "79624dc9a6ed86ba0ad3635ed550eb2bf767b10c154ed4adc01852ec4b1283a1",
+          "body_hash": "30a3af4d5e716ec468d7093ec141e2fbfefafd533cc956f0ff67f172db4df423"
+        },
+        "test::e2e::update_test::TestUpdateOwnershipAndExpiry": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "124dc694f64bc6bd8b2a36f848b8dbe98419dcf9e64b8380afcc9845c9dcc0ed",
+          "body_hash": "0a63361104c823597a029b3f9fd03012509e1d268c7a9d98cab62098f1b7c06b"
+        }
+      }
+    },
+    "operation.publish::publish_page": {
+      "signatures": {
+        "internal::publish::publish::Publisher::Publish": {
+          "file": "internal/publish/publish.go",
+          "signature_hash": "95618f9d76dbbf2deee67f62f5300388d97475c93f54edcdbdfec9eb4261b08c"
+        }
+      },
+      "verifier_symbols": {
+        "internal::publish::publish_test::TestCustomSlugPublish": {
+          "file": "internal/publish/publish_test.go",
+          "signature_hash": "b155a396ce095dfc0a9775b8edae82bf68c86143eb0552c2cec19503e92dcf7e",
+          "body_hash": "85fcfc42b08f70f142ca5d487d499f639c743efe8f6f395563e5aceb5d005ac0"
+        },
+        "internal::publish::publish_test::TestHTMLRules": {
+          "file": "internal/publish/publish_test.go",
+          "signature_hash": "db1cab24bbb53b94bb9bce150d01697237067acfd540ff687d967f4c088d1aad",
+          "body_hash": "b67433314daa363b3ed9255ebb49cebdfb1038c3491d996d6de4688f0659bdca"
+        },
+        "internal::publish::publish_test::TestPasswordRules": {
+          "file": "internal/publish/publish_test.go",
+          "signature_hash": "3c73b1c08966e7ecb557aa6b0451a955c8f05cc4ed68664f2b69a51ca8823b22",
+          "body_hash": "199bc194e13645960ca76d42edfa8ae932db2dcdccee2aea4f54305a31850d16"
+        },
+        "internal::publish::publish_test::TestSlugAllocation": {
+          "file": "internal/publish/publish_test.go",
+          "signature_hash": "2dee5f37e3c135a4239002d3d5a595b939e7ba0c614e5bdba16fbf161ad9b2d7",
+          "body_hash": "c953f5c3fc1e85222d03e037734bb42b265df7535fd2a65655ed975ea275ad3a"
+        },
+        "internal::publish::publish_test::TestTTLAndPermanentRules": {
+          "file": "internal/publish/publish_test.go",
+          "signature_hash": "6714e56e931f87a266e0fd1346261b12e1eefc649c033cc7f01bf07b12d405da",
+          "body_hash": "e6f1cd4fab5433bbabc63da0ef6dfa7692afd77cbca32b82461e061a454239e4"
+        },
+        "test::e2e::publish_test::TestPublishFileStdoutAndPage": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "8f7aa8de9b929625459ffa67b1a1e0b6230f4c518a83560b55d9184e73ecd09e",
+          "body_hash": "cc7aedd99b4ee3097722baf68bcd254bae7321d49cf373798a5c588bfab3f1fd"
+        },
+        "test::e2e::slug_test::TestCustomSlugLifecycle": {
+          "file": "test/e2e/slug_test.go",
+          "signature_hash": "eed712e34234bca61e2fde8039e40f68bcbf60c112c630fba68a3ddc4be04f99",
+          "body_hash": "c33c399b30bc46527d3df3e6c83324d32c64ff92aa3631374f5e63039f49f63e"
+        }
+      }
+    },
+    "operation.publish::update_page": {
+      "signatures": {
+        "internal::publish::publish::Publisher::Update": {
+          "file": "internal/publish/publish.go",
+          "signature_hash": "16fdff6ffb6aec1ca7d25ae0201c3d845d329e4b741cb3b9caffc84074172f3d"
+        },
+        "internal::publish::publish::Publisher::updateExpiry": {
+          "file": "internal/publish/publish.go",
+          "signature_hash": "bc55f82184ddd943a750c2e8e919fdf1af37c4016266e1d7847deb5b601ba693"
+        },
+        "internal::publish::publish::Publisher::validateHTML": {
+          "file": "internal/publish/publish.go",
+          "signature_hash": "af647c731430e989c936292c9056013df40e38cff12073df166c3b4883793b36"
+        },
+        "internal::publish::publish::Publisher::validateTTL": {
+          "file": "internal/publish/publish.go",
+          "signature_hash": "cf7e16a509bb6f58248a07d5131e41311ce3b50050225b8f021f3d73b947d3c4"
+        }
+      },
+      "verifier_symbols": {
+        "internal::publish::publish_test::TestUpdateRules": {
+          "file": "internal/publish/publish_test.go",
+          "signature_hash": "6a7396a7e63441dcf8f2155d8025e5b9708401100c3aa62b44be366e46e6b842",
+          "body_hash": "82aeabe55a9fda3e8188abe4be3776e4c23e95e9736f507f026325a1cf5abf72"
+        },
+        "test::e2e::update_test::TestUpdateKeepsURLAndMetadata": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "8b5fb60fdb8b0939c8efededb40de8c7171759e95847d4e310d5abbe4f787f2c",
+          "body_hash": "0f7d26b991672f0828522eb6faa76f9d2ddce430f43843f62142780863b6cd32"
+        },
+        "test::e2e::update_test::TestUpdateTitleTTLAndPermanent": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "9ade23a8e56216e894016e9361a88973149b84c489dc0a38bd434bc5adef4a54",
+          "body_hash": "2a8b1deae5359f41242da08085b83df93dd0c4a3fa7800b7610b5a24d1ef3935"
+        },
+        "test::e2e::update_test::TestUpdateValidation": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "e831711fe657719400450a97b8315f81c2d20568cdd7f8fca829937f63fa51e6",
+          "body_hash": "c03f1409cdaeec7f8918547dac8c5f31c83d06906a55d0d977e1ecead87e73be"
+        }
+      }
+    },
+    "operation.server::authenticate": {
+      "signatures": {
+        "internal::server::server::Server::authenticate": {
+          "file": "internal/server/server.go",
+          "signature_hash": "b2e1fe5d790d0d32cb6fd1400fbf2ab7dde592ec575b635744d274b2c33a402d"
+        },
+        "internal::server::server::Server::requireAdmin": {
+          "file": "internal/server/server.go",
+          "signature_hash": "c9f37fd9af256e9e2f66f0464fd9840750b41e6149507055288005d141c84fe1"
+        }
+      },
+      "verifier_symbols": {
+        "internal::server::server_test::TestKeys": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "6ead7cb176083eab34b12fd349081e17364b2375709b98aac62164a7b5b1f0e8",
+          "body_hash": "14ae2eca4ffd6a385b5976cb0fbf4b723de628e9734abca271a2bb0c7832f9f2"
+        },
+        "internal::server::server_test::TestPageManagementHTTP": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "6cdea731940c192c6b6f94457d732e1e0f3b0d484320d216e39dcb6ce104c748",
+          "body_hash": "69fa24af3ecdf13c40569d4fff1e2b8ab6de47d4a1a45e7821f9a07b3b77d4e0"
+        },
+        "internal::server::server_test::TestPublishRequiresKey": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "98f72a5edca37ba261d355d0118183ecb7676bdee7d839e2dabfef9c061c9267",
+          "body_hash": "e1abc7ae15759c3dbe695f91c94becef605648b98e9c112b9188d858051e275d"
+        }
+      }
+    },
+    "operation.server::handle_admin": {
+      "signatures": {
+        "internal::server::server::Server::handleCleanup": {
+          "file": "internal/server/server.go",
+          "signature_hash": "4f3352bb2b2421013836fb4b93a2a49d1175c6cf9ac345a3a4774a3645b04ee7"
+        },
+        "internal::server::server::Server::handleCreateKey": {
+          "file": "internal/server/server.go",
+          "signature_hash": "26545e55d21b9b44137d689df2c0b93a20ff5e3444da981a8f0cb45e63ca37f8"
+        },
+        "internal::server::server::Server::handleListKeys": {
+          "file": "internal/server/server.go",
+          "signature_hash": "b39f86140479483e8c402941d24862157f1655140e9ea1f6775b4f140e36591b"
+        },
+        "internal::server::server::Server::handleRevokeKey": {
+          "file": "internal/server/server.go",
+          "signature_hash": "c8c4dbf9790e2c1f013fe7716c0dd4079bbf5b8c0c9607af9aeda2fdb7b8622c"
+        },
+        "internal::server::server::Server::handleStats": {
+          "file": "internal/server/server.go",
+          "signature_hash": "239ff39cdf43b1d120e5680bc251a4d7e51a40d9c83c7b62e9aa115b2772f43e"
+        }
+      },
+      "verifier_symbols": {
+        "internal::server::server_test::TestKeys": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "6ead7cb176083eab34b12fd349081e17364b2375709b98aac62164a7b5b1f0e8",
+          "body_hash": "14ae2eca4ffd6a385b5976cb0fbf4b723de628e9734abca271a2bb0c7832f9f2"
+        },
+        "test::e2e::manage_test::TestStatsAndKeys": {
+          "file": "test/e2e/manage_test.go",
+          "signature_hash": "cbf2eff21d21c9da448b4020c0a7f78023b6003452192d925c98347c09af7c6d",
+          "body_hash": "f8a9c1ac36980c2df4ed7a706b475f38a594f17ef7520fde0d31c25bc35eda45"
+        }
+      }
+    },
+    "operation.server::handle_manage_pages": {
+      "signatures": {
+        "internal::server::server::Server::handleDeletePage": {
+          "file": "internal/server/server.go",
+          "signature_hash": "844f86e9415335214e71d9811de8d393a5aa4e5cc0293e2bafe442fe5c75f1ed"
+        },
+        "internal::server::server::Server::handleExpirePage": {
+          "file": "internal/server/server.go",
+          "signature_hash": "08cfcafac818f8f0859953060c28ecdcdcab3894b0c80291e700c23ea5422ac1"
+        },
+        "internal::server::server::Server::handleListPages": {
+          "file": "internal/server/server.go",
+          "signature_hash": "d74826088b5a67769454102de34a156964c5c60fb51decb0c8e68e8a606ba461"
+        },
+        "internal::server::server::pageCaller": {
+          "file": "internal/server/server.go",
+          "signature_hash": "3c5c463353a00b129a7ff1761f95426de701a1c3a8082b67acc71cbabca806f2"
+        },
+        "internal::server::server::pageHTTPError": {
+          "file": "internal/server/server.go",
+          "signature_hash": "4a4adfcb826e3ab5c0cac9067986fa2720ec03c2dde43e3aed0c44d0f40804da"
+        },
+        "internal::server::server::pageListParams": {
+          "file": "internal/server/server.go",
+          "signature_hash": "225afe2cad7d1691756e11fbd2a8f0b8a1584f0fbbffd0f624fb9b6ad950c154"
+        }
+      },
+      "verifier_symbols": {
+        "internal::server::server_test::TestPageHTTPError": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "ebb100e337a5cd8372166e6360c7498d5e5d6f76d80e04bcf478a483ecbe8d3b",
+          "body_hash": "d6b0e15a6c673d5c8d44f5e509be98e22a4cb89580155270bb711b3c7ed0df7e"
+        },
+        "internal::server::server_test::TestPageManagementHTTP": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "6cdea731940c192c6b6f94457d732e1e0f3b0d484320d216e39dcb6ce104c748",
+          "body_hash": "69fa24af3ecdf13c40569d4fff1e2b8ab6de47d4a1a45e7821f9a07b3b77d4e0"
+        }
+      }
+    },
+    "operation.server::handle_publish": {
+      "signatures": {
+        "internal::server::server::Server::handlePublish": {
+          "file": "internal/server/server.go",
+          "signature_hash": "f6d98d233466f4cbed90f1cae30cca93779263ab6405b5a50ff1662f2e7294a6"
+        },
+        "internal::server::server::publishHTTPError": {
+          "file": "internal/server/server.go",
+          "signature_hash": "947999fae787d75f83bdbc732a3d0fc4750d8b46e1bbb3f6698c3c4e17f3e875"
+        }
+      },
+      "verifier_symbols": {
+        "internal::server::server_test::TestMalformedPublish": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "91dd190b6a9eaf5d306fc91672d765fc0deb2d49275da9135d01db1eed3b5b6f",
+          "body_hash": "dddd88879304c9caa86a0b233e8c6d812071a4589ed0bd81104290bc1bb93bc1"
+        },
+        "internal::server::server_test::TestPublishAndServe": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "d1bc818ec3eb8fe8fffa88e213aa678493d4506a552c432884bb110ae9264e06",
+          "body_hash": "311f75e8af265e36f0a32a3c39171b7c5354bc6f3e2e4f821a8b526dc4666c3c"
+        },
+        "internal::server::server_test::TestPublishRequiresKey": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "98f72a5edca37ba261d355d0118183ecb7676bdee7d839e2dabfef9c061c9267",
+          "body_hash": "e1abc7ae15759c3dbe695f91c94becef605648b98e9c112b9188d858051e275d"
+        },
+        "internal::server::server_test::TestRateLimit": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "8cf936b51a8cb820b40eda8947bb29fbe2407ecdccbedd9e51c6566bfe78f84f",
+          "body_hash": "6aeeaaa7d8a39fa3d46364f4bf28b419551b13e858a929a2111df9f4ca6c0c3e"
+        },
+        "internal::server::server_test::TestUploadLimit": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "9306749043479e176096768af373de6fd562e146e73646bfc1a76487b51834b8",
+          "body_hash": "ccd86613c6ec23fe2b9cb341dcd97bf525807775bb740c23d6b3a4dc1de0064f"
+        },
+        "test::e2e::publish_test::TestPublishValidation": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "4967b3c25104754b6d18a9826cad632e4bf1d82c58976390806cf34d3328a799",
+          "body_hash": "3d4f4528220127a305839913342a86e9ff4c1e0acce7237ed40d53a36690a032"
+        },
+        "test::e2e::slug_test::TestCustomSlugConflict": {
+          "file": "test/e2e/slug_test.go",
+          "signature_hash": "79624dc9a6ed86ba0ad3635ed550eb2bf767b10c154ed4adc01852ec4b1283a1",
+          "body_hash": "30a3af4d5e716ec468d7093ec141e2fbfefafd533cc956f0ff67f172db4df423"
+        }
+      }
+    },
+    "operation.server::handle_update": {
+      "signatures": {
+        "internal::server::server::Server::handleUpdatePage": {
+          "file": "internal/server/server.go",
+          "signature_hash": "55b27facc33fd8712a943b5fc463f9bace96aa0bfcc57a9057d29e3f6afbbc08"
+        }
+      },
+      "verifier_symbols": {
+        "test::e2e::update_test::TestUpdateKeepsURLAndMetadata": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "8b5fb60fdb8b0939c8efededb40de8c7171759e95847d4e310d5abbe4f787f2c",
+          "body_hash": "0f7d26b991672f0828522eb6faa76f9d2ddce430f43843f62142780863b6cd32"
+        },
+        "test::e2e::update_test::TestUpdateOwnershipAndExpiry": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "124dc694f64bc6bd8b2a36f848b8dbe98419dcf9e64b8380afcc9845c9dcc0ed",
+          "body_hash": "0a63361104c823597a029b3f9fd03012509e1d268c7a9d98cab62098f1b7c06b"
+        },
+        "test::e2e::update_test::TestUpdateTitleTTLAndPermanent": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "9ade23a8e56216e894016e9361a88973149b84c489dc0a38bd434bc5adef4a54",
+          "body_hash": "2a8b1deae5359f41242da08085b83df93dd0c4a3fa7800b7610b5a24d1ef3935"
+        },
+        "test::e2e::update_test::TestUpdateValidation": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "e831711fe657719400450a97b8315f81c2d20568cdd7f8fca829937f63fa51e6",
+          "body_hash": "c03f1409cdaeec7f8918547dac8c5f31c83d06906a55d0d977e1ecead87e73be"
+        }
+      }
+    },
+    "operation.server::serve_http": {
+      "signatures": {
+        "internal::server::server::New": {
+          "file": "internal/server/server.go",
+          "signature_hash": "fb56d8dbb05c9e0048082d27033245d874943e1d8e13c270495c84e31fce37b0"
+        },
+        "internal::server::server::Server::Handler": {
+          "file": "internal/server/server.go",
+          "signature_hash": "ca5ca9481234e43c60a3b70e61000ce86d932ca1db3667069f7f0b0e39a4163a"
+        },
+        "internal::server::server::Server::StartCleanup": {
+          "file": "internal/server/server.go",
+          "signature_hash": "cd5ca60edc6fa710db6bac167c6659588190f75fe957c91daa3a1e772fc89055"
+        },
+        "internal::server::server::Server::cleanup": {
+          "file": "internal/server/server.go",
+          "signature_hash": "0f6a472d8cc95f2c9a9ed707fab65d5103d0528499cf5e5897287b5fd17a5c6a"
+        },
+        "internal::server::server::Server::recoverPanics": {
+          "file": "internal/server/server.go",
+          "signature_hash": "5a30c9a0450f0e4a0957d1892991e65003db6ba82d2158ff78fb48b5a77ad5cd"
+        },
+        "internal::server::server::Server::routes": {
+          "file": "internal/server/server.go",
+          "signature_hash": "8a9997f56e4ec922f73bee332abe7873163c5d4babf0381a7ec342ee56c84c60"
+        },
+        "internal::server::server::Server::securityHeaders": {
+          "file": "internal/server/server.go",
+          "signature_hash": "48ed13db9f68a820d49a6297c7ad63e1dda6c2fd39a521965767dc8fc4a92318"
+        }
+      },
+      "verifier_symbols": {
+        "test::e2e::lifecycle_test::TestGracefulShutdown": {
+          "file": "test/e2e/lifecycle_test.go",
+          "signature_hash": "3e13c60da58a6ead34e4bf4a08641f993c0230086c4c6fa9c775a49df4f7c4ea",
+          "body_hash": "8cdc9d3983ecc7fe209737ee37d35453a0d46d0ca0a1db196ae6852a29607eb5"
+        },
+        "test::e2e::lifecycle_test::TestServeHealthRobotsAndSecurityHeaders": {
+          "file": "test/e2e/lifecycle_test.go",
+          "signature_hash": "26201d956fba5dca5bbc1514075921b292281fd18f70389be6aa939af0f9fa89",
+          "body_hash": "2aa19fefd4243ab22b7b2c43b2e734bbd343c779a4a071a1453b2acc82d61264"
+        },
+        "test::e2e::lifecycle_test::TestServeWithoutConfigFails": {
+          "file": "test/e2e/lifecycle_test.go",
+          "signature_hash": "6e26cdd97f47af7b61d83ccfadff4524a163c94e65d0f79a2d14127a1616180b",
+          "body_hash": "15fd62e4513ab4339152824b8e3dd7252a68d8aaf6754db2a96517e0117aaa83"
+        }
+      }
+    },
+    "operation.server::serve_page": {
+      "signatures": {
+        "internal::server::server::Server::handlePage": {
+          "file": "internal/server/server.go",
+          "signature_hash": "7f56d9b80d73ebbceb42d623dd4993ed6d65c04a2b9b9848eec49e31bb8985d3"
+        },
+        "internal::server::server::Server::handlePasswordSubmit": {
+          "file": "internal/server/server.go",
+          "signature_hash": "618ed8bc25ca88d3fbea98e79f96793f411391c24ec313a1ef12b0e34b541d76"
+        },
+        "internal::server::server::Server::loadPage": {
+          "file": "internal/server/server.go",
+          "signature_hash": "d35d541414bd8a6aac410f6b536a75fb0bbd4a4f8f579422fa7766448b317967"
+        },
+        "internal::server::server::Server::renderExpired": {
+          "file": "internal/server/server.go",
+          "signature_hash": "ba6001319987b97831142a6a41ed67c98d735b0f7525934e2031b6bb7d9d3f92"
+        },
+        "internal::server::server::Server::renderPassword": {
+          "file": "internal/server/server.go",
+          "signature_hash": "11f88fca5df703054679a92ed107d86e84b31f30d647d777279fb3c7c6a637de"
+        },
+        "internal::server::server::Server::servePage": {
+          "file": "internal/server/server.go",
+          "signature_hash": "28e227d6124b71dd373d6e5e46b72a325c86d07131064ff4a166d414dae034d6"
+        }
+      },
+      "verifier_symbols": {
+        "internal::server::server_test::TestExpiredPage": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "fc3f3d044dc79326858928b0e1626bafddc537769003e8f8e3feb65f221358b9",
+          "body_hash": "75147011242e62f2115acf17afb00d8383f18dabf4464df51b8edb0c1fbf0d6e"
+        },
+        "internal::server::server_test::TestPasswordPage": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "898f9dd0ffd5d2dbfd67738f3a8b80ec93fabc6bc4648bfb366334d7db284146",
+          "body_hash": "f9247fac693ebeccf9e290e6341790d7481530c341d8a28f0fc88c36598a50fb"
+        },
+        "internal::server::server_test::TestPermanentPage": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "5ec89d1471bb0e4bde415f435230eefd9114956fcc2fc7b00bd7860cc991ad96",
+          "body_hash": "35a42e63f3f0cc23086175a14a3bafec2182ddf8d3c9c4313744f879592b0760"
+        },
+        "internal::server::server_test::TestPublishAndServe": {
+          "file": "internal/server/server_test.go",
+          "signature_hash": "d1bc818ec3eb8fe8fffa88e213aa678493d4506a552c432884bb110ae9264e06",
+          "body_hash": "311f75e8af265e36f0a32a3c39171b7c5354bc6f3e2e4f821a8b526dc4666c3c"
+        },
+        "test::e2e::slug_test::TestCustomSlugPassword": {
+          "file": "test/e2e/slug_test.go",
+          "signature_hash": "b9addbce842ad999781ffcd97caa88b4d1390155cd42ead35bcbb72d3fc214b1",
+          "body_hash": "4feeda43ab5c79a4d1e7028b27b9374bf0a81f4e752a86fce5dbda99c3cdafda"
+        },
+        "test::e2e::update_test::TestUpdatePasswordAndConditionalGet": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "c66dd8e58f070bf22bcddc3d860ebd8933814cf797c792fdf94a37c31281ae65",
+          "body_hash": "e9b54c3a751f1933635317b7e464407dc2c06070ad25cbc65ab16bf67cd9f4f1"
+        }
+      }
+    },
+    "operation.store::cleanup_pages": {
+      "signatures": {
+        "internal::store::store::Store::Cleanup": {
+          "file": "internal/store/store.go",
+          "signature_hash": "883ed0aa481ff9da7cb16b1f1b94b41070d44800b1bc86ec295608298c558fc8"
+        }
+      },
+      "verifier_symbols": {
+        "internal::store::store_test::TestCleanupHonorsGrace": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "162753e521a133b71287e78b3a23c6b8f29c5de0ca54e3e111eaeeef04758971",
+          "body_hash": "53c9524fc4681a0c5b4fdac5fd35cd4aae598d6e8c58301a00d17989ff9fcf43"
+        },
+        "test::e2e::publish_test::TestExpiryAndCleanup": {
+          "file": "test/e2e/publish_test.go",
+          "signature_hash": "609e45cd17ccb86dc0bf649a4d56965f83ae5a51d3d8beeafb5b5e6868a041c1",
+          "body_hash": "f6bbfbb54c0eb04cb29ba2fd2b26441247f97d2e1ee2f36ba65ca3bbb86857cc"
+        }
+      }
+    },
+    "operation.store::create_or_reclaim_page": {
+      "signatures": {
+        "internal::store::store::Store::CreateOrReclaimPage": {
+          "file": "internal/store/store.go",
+          "signature_hash": "5b79f260fa15e1cb096a36471fc7711f6c2e138a9db38b92a626e5b26d524e3e"
+        }
+      },
+      "verifier_symbols": {
+        "internal::store::store_test::TestCreateOrReclaimPage": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "9022cfdf69a7da777bd92c638133c5432b2887e19268ca77e2eb190780b29f46",
+          "body_hash": "3a38a45427a39b86945941c36119c43cb71510f023bf94ce6953aa22800099ec"
+        },
+        "test::e2e::slug_test::TestCustomSlugConflict": {
+          "file": "test/e2e/slug_test.go",
+          "signature_hash": "79624dc9a6ed86ba0ad3635ed550eb2bf767b10c154ed4adc01852ec4b1283a1",
+          "body_hash": "30a3af4d5e716ec468d7093ec141e2fbfefafd533cc956f0ff67f172db4df423"
+        },
+        "test::e2e::slug_test::TestCustomSlugReuseWithinGrace": {
+          "file": "test/e2e/slug_test.go",
+          "signature_hash": "2935c6c59f771dc07030c7457e212cb6e5226b2cc088319ffcc7c11bc85657e1",
+          "body_hash": "949efd3686419aec3f7c3fbc13fc61bf42efea861012bed664fca26cb75fa4b6"
+        }
+      }
+    },
+    "operation.store::create_page": {
+      "signatures": {
+        "internal::store::store::Store::CreatePage": {
+          "file": "internal/store/store.go",
+          "signature_hash": "0af034397f378ec56f86437c578f44ffab54b4213e1fb8c8c53e021520e60b0b"
+        },
+        "internal::store::store::Store::writeTempPage": {
+          "file": "internal/store/store.go",
+          "signature_hash": "d94c6185694e83f8a71831d8c945d15bab7e40437ccff052a7cb3389f847f7ea"
+        }
+      },
+      "verifier_symbols": {
+        "internal::store::store_test::TestDuplicateSlugDoesNotOverwrite": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "882b015032a8d35fc254c507fef19bde431f98dce8faea3df0b4afa5dce142f7",
+          "body_hash": "d5c9bd948705353f6a855dca1f7efafba405f545835da7bef49948315a9ef5d1"
+        },
+        "internal::store::store_test::TestPageLifecycle": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "81df25d9ab310a45f8de28fc832da393d9f408c25770902c2bd7e5ec00342ef8",
+          "body_hash": "fa0a5f49bee5c40995c566336f7af6aeff2e9bf1a2c71aa7470ea8ace5887023"
+        },
+        "test::e2e::lifecycle_test::TestPagePersistsAcrossRestart": {
+          "file": "test/e2e/lifecycle_test.go",
+          "signature_hash": "74dc559e5a47da50b7d5939357cb55122e34ad154c23866ec238e2fff70d241e",
+          "body_hash": "a6718f004d3b08c2e9cf876f19010057ccb4d53af8265e9101b8748608eea40f"
+        }
+      }
+    },
+    "operation.store::delete_page": {
+      "signatures": {
+        "internal::store::store::Store::DeletePage": {
+          "file": "internal/store/store.go",
+          "signature_hash": "5e1bff10e04f5ba0046c9f8215bf04917216004899a0bf265fe0950d1d238be1"
+        }
+      },
+      "verifier_symbols": {
+        "internal::store::store_test::TestPageLifecycle": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "81df25d9ab310a45f8de28fc832da393d9f408c25770902c2bd7e5ec00342ef8",
+          "body_hash": "fa0a5f49bee5c40995c566336f7af6aeff2e9bf1a2c71aa7470ea8ace5887023"
+        }
+      }
+    },
+    "operation.store::expire_page": {
+      "signatures": {
+        "internal::store::store::Store::ExpirePage": {
+          "file": "internal/store/store.go",
+          "signature_hash": "defff039522dea26325183f87f4809b6d9d75b193598bc0a948ecd90d21fbae2"
+        }
+      },
+      "verifier_symbols": {
+        "internal::store::store_test::TestExpirePage": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "cfb41a3d0997db4becb4efcb9b581973a98bb19534504b7f2096fefea251145f",
+          "body_hash": "dba94fab366018b546e45dd2d7c908cd825dd8068567a7fe03fbc11713793431"
+        }
+      }
+    },
+    "operation.store::list_pages": {
+      "signatures": {
+        "internal::store::store::Store::ListPages": {
+          "file": "internal/store/store.go",
+          "signature_hash": "d77199918c59094b8b28534dd30b41ca5e6c09872df5a74748cab483e64cb9d5"
+        }
+      },
+      "verifier_symbols": {
+        "internal::store::store_test::TestListPagesByOwner": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "dd6dfade164407d2f60f8b5180dd2de6ac834e9d3611120fecad872eed26df10",
+          "body_hash": "5e212298acc5418dcad5d4df8ac1cebfe21cf93f8100a055120db634478b274e"
+        }
+      }
+    },
+    "operation.store::manage_keys": {
+      "signatures": {
+        "internal::store::store::Store::CreateKey": {
+          "file": "internal/store/store.go",
+          "signature_hash": "ebb3f628034a3213037b5f84bfc58d42a330a162284341ffab41a0874de07dc7"
+        },
+        "internal::store::store::Store::GetKeyByHash": {
+          "file": "internal/store/store.go",
+          "signature_hash": "2e72258c5948a1dfc1f0034f6187b7817b79c932f05924ad994893041e82c872"
+        },
+        "internal::store::store::Store::ListKeys": {
+          "file": "internal/store/store.go",
+          "signature_hash": "9c5df6f6671595f0ad7b66bc5be9835e841e15124a9c1a2423cafa0ba880cbf7"
+        },
+        "internal::store::store::Store::RevokeKey": {
+          "file": "internal/store/store.go",
+          "signature_hash": "8f2065d3ff99431cf0c224e61f59fc7a3baaed979119354af2a2a77b869e5e62"
+        }
+      },
+      "verifier_symbols": {
+        "internal::store::store_test::TestKeys": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "6ead7cb176083eab34b12fd349081e17364b2375709b98aac62164a7b5b1f0e8",
+          "body_hash": "0aef0d880d016546334b4f800860b5f4a8c920525c9fae24214f883f3979f7ce"
+        }
+      }
+    },
+    "operation.store::open_store": {
+      "signatures": {
+        "internal::store::store::Open": {
+          "file": "internal/store/store.go",
+          "signature_hash": "a920427be7154bce658d452ac0bc38e0046d73bdad97db68df910a967b537599"
+        },
+        "internal::store::store::Store::migrate": {
+          "file": "internal/store/store.go",
+          "signature_hash": "323b009eea1dcd31f5190a41cccf8fd98ca77eff2dfec56d9229114863e26dcc"
+        }
+      },
+      "verifier_symbols": {
+        "internal::store::store_test::TestPageLifecycle": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "81df25d9ab310a45f8de28fc832da393d9f408c25770902c2bd7e5ec00342ef8",
+          "body_hash": "fa0a5f49bee5c40995c566336f7af6aeff2e9bf1a2c71aa7470ea8ace5887023"
+        }
+      }
+    },
+    "operation.store::read_page": {
+      "signatures": {
+        "internal::store::store::Store::GetPage": {
+          "file": "internal/store/store.go",
+          "signature_hash": "76d112521bc30a65ab455144dc48af443cfd233a55a2a6d9110ad064a014195f"
+        },
+        "internal::store::store::Store::OpenPage": {
+          "file": "internal/store/store.go",
+          "signature_hash": "7ad107bf2f8dcf639564fbe149b4fb8c675b070f038fde0f8122ab9a7d51cbc3"
+        }
+      },
+      "verifier_symbols": {
+        "internal::store::store_test::TestPageLifecycle": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "81df25d9ab310a45f8de28fc832da393d9f408c25770902c2bd7e5ec00342ef8",
+          "body_hash": "fa0a5f49bee5c40995c566336f7af6aeff2e9bf1a2c71aa7470ea8ace5887023"
+        }
+      }
+    },
+    "operation.store::update_page": {
+      "signatures": {
+        "internal::store::store::Store::UpdatePage": {
+          "file": "internal/store/store.go",
+          "signature_hash": "50984061c3a544ef7169a27c5d91dd8e59666eff37b4ca39ca0852630cdb1faa"
+        }
+      },
+      "verifier_symbols": {
+        "internal::store::store_test::TestUpdatePage": {
+          "file": "internal/store/store_test.go",
+          "signature_hash": "c3a5a2fee69cb52181c78fe6d71e73775a29fda15b81839b0b299daf43e0d8bc",
+          "body_hash": "d43023af20f01ebe1e4062905d2e429851503556a7ae3ec6c1ed4d4a3001f54c"
+        },
+        "test::e2e::update_test::TestUpdateKeepsURLAndMetadata": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "8b5fb60fdb8b0939c8efededb40de8c7171759e95847d4e310d5abbe4f787f2c",
+          "body_hash": "0f7d26b991672f0828522eb6faa76f9d2ddce430f43843f62142780863b6cd32"
+        },
+        "test::e2e::update_test::TestUpdateOwnershipAndExpiry": {
+          "file": "test/e2e/update_test.go",
+          "signature_hash": "124dc694f64bc6bd8b2a36f848b8dbe98419dcf9e64b8380afcc9845c9dcc0ed",
+          "body_hash": "0a63361104c823597a029b3f9fd03012509e1d268c7a9d98cab62098f1b7c06b"
+        }
+      }
+    }
+  }
+}
