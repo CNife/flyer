@@ -152,6 +152,106 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
 	return nil
 }
 
+// CreateOrReclaimPage creates a Page with an explicit slug, or reclaims an
+// expired one inside the same slug. An active slug always conflicts. Inside
+// the grace period only its owner or an admin may reclaim it; after the grace
+// period any caller may. Reclaiming replaces metadata and HTML atomically.
+func (s *Store) CreateOrReclaimPage(ctx context.Context, p Page, html []byte, now time.Time, grace time.Duration, isAdmin bool) error {
+	if filepath.Base(p.FileName) != p.FileName || p.FileName == "" {
+		return errors.New("invalid page file name")
+	}
+	tmpName, err := s.writeTempPage(html)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = os.Remove(tmpName) }()
+
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = tx.Rollback() }()
+
+	var (
+		oldFileName string
+		owner       sql.NullInt64
+		expires     sql.NullInt64
+	)
+	err = tx.QueryRowContext(ctx, `SELECT file_name, owner_key_id, expires_at FROM pages WHERE slug = ?`, p.Slug).
+		Scan(&oldFileName, &owner, &expires)
+	if errors.Is(err, sql.ErrNoRows) {
+		dest := filepath.Join(s.pagesDir, p.FileName)
+		if err := os.Link(tmpName, dest); err != nil {
+			if errors.Is(err, os.ErrExist) {
+				return ErrSlugExists
+			}
+			return err
+		}
+		_, err = tx.ExecContext(ctx, `
+INSERT INTO pages (slug, title, file_name, password_hash, owner_key_id, size, created_at, expires_at)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+			p.Slug, p.Title, p.FileName, p.PasswordHash, p.OwnerKeyID, p.Size,
+			p.CreatedAt.Unix(), unixPtr(p.ExpiresAt))
+		if err != nil {
+			_ = os.Remove(dest)
+			if strings.Contains(strings.ToLower(err.Error()), "unique constraint failed: pages.slug") {
+				return ErrSlugExists
+			}
+			return err
+		}
+		if err := tx.Commit(); err != nil {
+			_ = os.Remove(dest)
+			return err
+		}
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if !expires.Valid {
+		return ErrSlugExists
+	}
+	exp := time.Unix(expires.Int64, 0)
+	if now.Before(exp) {
+		return ErrSlugExists
+	}
+	if !now.After(exp.Add(grace)) {
+		sameOwner := owner.Valid && p.OwnerKeyID != nil && owner.Int64 == *p.OwnerKeyID
+		if !isAdmin && !sameOwner {
+			return ErrSlugExists
+		}
+	}
+	if filepath.Base(oldFileName) != oldFileName || oldFileName == "" {
+		return errors.New("invalid page file name")
+	}
+	res, err := tx.ExecContext(ctx, `
+UPDATE pages SET title = ?, file_name = ?, password_hash = ?, owner_key_id = ?, size = ?, created_at = ?, expires_at = ?
+WHERE slug = ? AND expires_at IS NOT NULL AND expires_at <= ?`,
+		p.Title, p.FileName, p.PasswordHash, p.OwnerKeyID, p.Size, p.CreatedAt.Unix(), unixPtr(p.ExpiresAt),
+		p.Slug, now.Unix())
+	if err != nil {
+		return err
+	}
+	n, err := res.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if n == 0 {
+		return ErrSlugExists
+	}
+	dest := filepath.Join(s.pagesDir, p.FileName)
+	if err := os.Rename(tmpName, dest); err != nil {
+		return err
+	}
+	if err := tx.Commit(); err != nil {
+		return err
+	}
+	if oldFileName != p.FileName {
+		_ = os.Remove(filepath.Join(s.pagesDir, oldFileName))
+	}
+	return nil
+}
+
 // writeTempPage writes html to a synced temporary file inside pagesDir and
 // returns its path. Callers move it into place and remove it on failure.
 func (s *Store) writeTempPage(html []byte) (string, error) {

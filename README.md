@@ -155,11 +155,14 @@ flyer publish report.html
 flyer publish report.html --ttl 24h
 flyer publish report.html --permanent
 flyer publish report.html --password secret
+flyer publish report.html --slug weekly-report
 cat report.html | flyer publish -
 flyer publish report.html --json
 ```
 
 stdout 只输出 URL，方便管道；元信息和二维码写到 stderr。终端里默认显示二维码，`--no-qr` 关闭，`--qr` 强制显示。
+
+`--slug` 可选：未指定时生成 8 位随机 Base62 slug；指定时使用自定义 slug（3-64 位，首尾为字母或数字，中间允许字母、数字、`-`、`_`，保留大小写）。保留字 `health`、`api`、`admin`（大小写不敏感）不可用；同名活跃 Page 已存在时返回冲突。
 
 `FLYER_SERVER`、`FLYER_KEY`、`FLYER_ADMIN_KEY`、`FLYER_PASSWORD` 可覆盖配置。
 
@@ -201,19 +204,21 @@ flyer admin cleanup
 curl -X POST https://flyer.cnife.cn/api/pages \
   -H "Authorization: Bearer $FLYER_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"html":"<h1>hi</h1>","title":"Hi","ttl_seconds":3600}'
+  -d '{"html":"<h1>hi</h1>","slug":"weekly-report","title":"Hi","ttl_seconds":3600}'
 ```
 
 响应：
 
 ```json
 {
-  "slug": "Ab3dE9xZ",
-  "url": "https://flyer.cnife.cn/Ab3dE9xZ",
+  "slug": "weekly-report",
+  "url": "https://flyer.cnife.cn/weekly-report",
   "expires_at": "2026-11-03T11:00:00Z",
   "protected": false
 }
 ```
+
+`slug` 可选，规则与 CLI `--slug` 一致；省略时生成 8 位随机 Base62 slug。slug 非法或是保留字返回 `400`；同名活跃 Page 已存在（或宽限期内非 owner/admin 尝试复用）返回 `409`，错误为 `slug already exists`。
 
 页面管理：
 
@@ -257,6 +262,9 @@ curl -X PUT https://flyer.cnife.cn/api/pages/Ab3dE9xZ \
 ## 行为
 
 - 默认 TTL 1 小时，最大 30 天；`permanent` 永不过期。
+- 自定义 slug 为 3-64 位，保留大小写，首尾为字母或数字，中间允许字母、数字、`-`、`_`；保留字 `health`、`api`、`admin`（大小写不敏感）。
+- 活跃 slug 冲突返回 `409`；修改已有 Page 用 `update`，不支持修改既有 slug。
+- 过期 slug 宽限期内（`expires_at` 到 `expires_at + grace_period`）仅原 owner 或 admin 可复用，过宽限期后任意已认证 key 可复用；复用时标题、密码、owner、`created_at`、TTL 全部重置，不继承旧 Page。
 - `update` 原地替换 HTML，slug、URL、owner、密码和 `created_at` 不变；不显式改 TTL 时保留原过期时间。
 - 单文件上限 10 MiB，每个 key 每小时 60 次 publish/update。
 - 密码用 argon2id 哈希；解锁 cookie 1 小时，且不超过页面剩余寿命。

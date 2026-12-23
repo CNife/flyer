@@ -5,6 +5,7 @@ import "time"
 
 type PublishRequest struct {
 	HTML       string `json:"html"`
+	Slug       string `json:"slug,omitempty"`
 	Title      string `json:"title,omitempty"`
 	Password   string `json:"password,omitempty"`
 	TTLSeconds int64  `json:"ttl_seconds,omitempty"`

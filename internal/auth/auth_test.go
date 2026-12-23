@@ -67,3 +67,50 @@ func TestSlugAndKeyShapes(t *testing.T) {
 		t.Fatal("key hash is not a sha256 hex digest")
 	}
 }
+
+func TestValidSlug(t *testing.T) {
+	valid := []string{
+		"abc",
+		strings.Repeat("a", 64),
+		"a-b",
+		"a_b",
+		"Ab3dE9xZ",
+		"a-b_C9",
+		"weekly-report",
+	}
+	for _, s := range valid {
+		if !ValidSlug(s) {
+			t.Errorf("ValidSlug(%q) = false, want true", s)
+		}
+	}
+	invalid := []string{
+		"",
+		"ab",
+		strings.Repeat("a", 65),
+		"-abc",
+		"abc-",
+		"_abc",
+		"abc_",
+		"a b",
+		"a.b",
+		"team/report",
+	}
+	for _, s := range invalid {
+		if ValidSlug(s) {
+			t.Errorf("ValidSlug(%q) = true, want false", s)
+		}
+	}
+}
+
+func TestReservedSlugs(t *testing.T) {
+	for _, s := range []string{"health", "HEALTH", "api", "Api", "admin", "Admin"} {
+		if !IsReservedSlug(s) {
+			t.Errorf("IsReservedSlug(%q) = false, want true", s)
+		}
+	}
+	for _, s := range []string{"healthy", "apis", "administrator", "abc"} {
+		if IsReservedSlug(s) {
+			t.Errorf("IsReservedSlug(%q) = true, want false", s)
+		}
+	}
+}

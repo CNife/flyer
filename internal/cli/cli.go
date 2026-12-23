@@ -29,6 +29,7 @@ import (
 	"github.com/CNife/flyer/internal/auth"
 	"github.com/CNife/flyer/internal/client"
 	"github.com/CNife/flyer/internal/config"
+	"github.com/CNife/flyer/internal/publish"
 	"github.com/CNife/flyer/internal/server"
 	"github.com/CNife/flyer/internal/store"
 )
@@ -217,6 +218,7 @@ Publish examples:
   flyer publish report.html --password secret
   flyer publish report.html --no-qr
   flyer publish report.html --json
+  flyer publish report.html --slug weekly-report
   cat report.html | flyer publish -
 
 Update examples:
@@ -276,6 +278,7 @@ func cmdPublish(c *command, args []string) error {
 	serverFlag := fs.String("server", "", "server URL")
 	keyFlag := fs.String("key", "", "API key")
 	title := fs.String("title", "", "page title")
+	slug := fs.String("slug", "", "custom page slug (3-64 chars)")
 	ttl := fs.String("ttl", "", "time to live (e.g. 1h, 24h, 3600)")
 	permanent := fs.Bool("permanent", false, "never expire")
 	password := fs.String("password", "", "password protect the page")
@@ -296,6 +299,7 @@ Examples:
   flyer publish report.html --ttl 24h --no-qr
   flyer publish report.html --password secret
   flyer publish report.html --permanent --json
+  flyer publish report.html --slug weekly-report
   cat report.html | flyer publish -
 `)
 	}
@@ -308,6 +312,14 @@ Examples:
 	if *permanent && *ttl != "" {
 		return errors.New("--permanent and --ttl are mutually exclusive")
 	}
+	if *slug != "" {
+		if !auth.ValidSlug(*slug) {
+			return publish.ErrInvalidSlug
+		}
+		if auth.IsReservedSlug(*slug) {
+			return publish.ErrReservedSlug
+		}
+	}
 	cl, err := c.publisher(*serverFlag, *keyFlag)
 	if err != nil {
 		return err
@@ -318,6 +330,7 @@ Examples:
 	}
 	req := api.PublishRequest{
 		HTML:      string(html),
+		Slug:      *slug,
 		Title:     strings.TrimSpace(*title),
 		Password:  *password,
 		Permanent: *permanent,
@@ -342,6 +355,9 @@ Examples:
 	resp, err := cl.Publish(context.Background(), req)
 	if err != nil {
 		return err
+	}
+	if *slug != "" && resp.Slug != *slug {
+		fmt.Fprintf(c.errOut, "note: server returned slug %q instead of %q; it may not support custom slugs yet\n", resp.Slug, *slug)
 	}
 	if *jsonOut {
 		return c.printJSON(resp)
