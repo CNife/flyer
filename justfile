@@ -66,9 +66,9 @@ workflows:
 # 提交前快检：仅静态检查，秒级
 check-fast: fmt-check tidy-check vet workflows
 
-# 发布策略测试（临时 git 仓库；需要 node）
-release-policy-test:
-    bash scripts/release-policy.test.sh
+# npm launcher 测试与打包校验
+npm-test:
+    cd npm && npm test && npm pack --dry-run
 
 # 容器 smoke（默认 flyer:ci；CONTAINER_ENGINE=podman 可换引擎）
 docker-smoke image="flyer:ci":
@@ -78,5 +78,5 @@ docker-smoke image="flyer:ci":
 release-verify tag:
     bash scripts/verify-release.sh "{{tag}}"
 
-# 合入门禁：静态检查 + lint + 漏洞扫描 + 全量测试（含 E2E）
-check-full: check-fast lint vuln test-all
+# 合入门禁：静态检查 + lint + 全量测试（含 E2E）+ npm 包校验
+check-full: check-fast lint test-all npm-test

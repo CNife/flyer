@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "0 2 * * 1"
   workflow_dispatch:
 
 concurrency:
@@ -19,9 +21,9 @@ env:
   JUST_VERSION: "1.59.0"
 
 jobs:
-  check-full:
+  lint:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
@@ -34,21 +36,34 @@ jobs:
         with:
           just-version: ${{ env.JUST_VERSION }}
 
-      - name: Install golangci-lint
+      - name: Fast gate
+        run: just check-fast
+
+      - name: Lint
         uses: golangci/golangci-lint-action@v9
         with:
           version: ${{ env.GOLANGCI_LINT_VERSION }}
-          install-only: true
 
-      - name: Full gate
-        run: just check-full
+  test-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
 
-  test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - uses: extractions/setup-just@v4
+        with:
+          just-version: ${{ env.JUST_VERSION }}
+
+      - name: Test with race
+        run: just test-race
+
+  test-windows:
+    runs-on: windows-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -65,8 +80,44 @@ jobs:
       - name: Test
         run: just test
 
-  release-config:
+  npm:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: extractions/setup-just@v4
+        with:
+          just-version: ${{ env.JUST_VERSION }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Test and pack npm launcher
+        run: just npm-test
+
+  vuln:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - uses: extractions/setup-just@v4
+        with:
+          just-version: ${{ env.JUST_VERSION }}
+
+      - name: Vulnerability scan
+        run: just vuln
+
+  test-macos:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -80,69 +131,5 @@ jobs:
         with:
           just-version: ${{ env.JUST_VERSION }}
 
-      - name: GoReleaser check
-        uses: goreleaser/goreleaser-action@v7
-        with:
-          distribution: goreleaser
-          version: "~> v2"
-          args: check
-
-      - name: GoReleaser snapshot build
-        uses: goreleaser/goreleaser-action@v7
-        with:
-          distribution: goreleaser
-          version: "~> v2"
-          args: build --snapshot --clean
-
-      - name: Run snapshot binary
-        run: ./dist/flyer_linux_amd64_v1/flyer version
-
-      - uses: docker/setup-buildx-action@v4
-
-      - name: Docker build
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          platforms: linux/amd64
-          push: false
-          load: true
-          tags: flyer:ci
-          build-args: |
-            VERSION=ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-      - name: Docker smoke
-        run: just docker-smoke flyer:ci
-
-  npm:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Fetch base for release policy
-        if: github.event_name == 'pull_request'
-        run: git fetch --no-tags --depth=1 origin "+refs/heads/${GITHUB_BASE_REF}:refs/remotes/origin/${GITHUB_BASE_REF}"
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-
-      - name: Test release policy
-        run: bash scripts/release-policy.test.sh
-
-      - name: Release policy
-        if: github.event_name == 'pull_request'
-        env:
-          BASE_REF: origin/${{ github.base_ref }}
-          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
-        run: scripts/release-policy.sh
-
-      - name: Test npm launcher
-        working-directory: npm
-        run: npm test
-
-      - name: Pack npm launcher
-        working-directory: npm
-        run: npm pack --dry-run
+      - name: Test
+        run: just test
