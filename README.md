@@ -40,14 +40,15 @@ sudo pacman -S just golangci-lint
 ```bash
 just setup                # 挂载 .githooks/pre-commit，每个 clone 一次
 just check-fast           # 提交前快检：gofmt / go mod tidy / go vet / actionlint
-just check-full           # 合入门禁：check-fast + golangci-lint + govulncheck + 全量测试
+just check-full           # 合入门禁：check-fast + golangci-lint + 全量测试 + npm-test
+just vuln                 # 漏洞巡检：govulncheck（独立运行，不计入 check-full）
+just npm-test             # npm launcher 测试与打包校验（npm test + npm pack --dry-run）
 just test-e2e             # 只跑端到端测试
-just release-policy-test  # 发布策略回归测试（临时 git 仓库）
 just docker-smoke flyer:ci # 本地容器 smoke（先 docker build -t flyer:ci .）
 just --list               # 全部任务
 ```
 
-`just test` 包含 `test/e2e`：测试会构建真实二进制，启动只监听 `127.0.0.1` 的临时服务端，覆盖发布、密码、过期、管理、配置和并发。它不连生产地址，也不要求外部服务。CI 在 Linux 跑 `just check-full`（含 race），在 macOS/Windows 跑普通测试；CI 是合并前的权威门。
+`just test` 包含 `test/e2e`：测试会构建真实二进制，启动只监听 `127.0.0.1` 的临时服务端，覆盖发布、密码、过期、管理、配置和并发。它不连生产地址，也不要求外部服务。CI 是合并前的权威门：PR 上并行运行 `lint`（`just check-fast` + golangci-lint）、`test-linux`（`just test-race`）、`test-windows`（`just test`）与 `npm`（`just npm-test`）；`vuln` 作为独立 job 运行但不阻断 PR；`test-macos` 与 `release-config` 仅在每周 schedule 与 workflow_dispatch 运行，`release-config` 在 PR 修改打包、容器或版本号相关文件时也会按需运行。
 
 ## 服务端部署
 

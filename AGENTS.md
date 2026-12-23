@@ -5,7 +5,7 @@
 ## 工作区
 
 - `justfile` 是本地与 CI 共用的任务入口；每个 clone 跑一次 `just setup` 挂载 `.githooks/pre-commit`。
-- 提交前门禁跑 `just check-fast`（gofmt / go mod tidy / go vet / actionlint，秒级）；合入前跑 `just check-full`（快检 + golangci-lint / govulncheck / 全量测试）。
+- 提交前门禁跑 `just check-fast`（gofmt / go mod tidy / go vet / actionlint，秒级）；合入前跑 `just check-full`（快检 + golangci-lint / 全量测试 / npm 包校验）；`just vuln` 为独立漏洞巡检。
 - 交付走功能分支 + PR，PR 合并由维护者完成。
 - 版本号在 `npm/package.json`（SemVer），tag 必须与版本一致；发版、修改发布配置或仓库可见性前，先读并遵守 [RELEASING.md](RELEASING.md)。agent 不 push tag、不发布 npm、不代做 2FA 批准。
 
