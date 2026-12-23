@@ -59,8 +59,8 @@ vuln:
 workflows:
     go tool actionlint
 
-# 提交前快检
-check: fmt-check tidy-check vet test
+# 提交前快检：仅静态检查，秒级
+check-fast: fmt-check tidy-check vet workflows
 
 # 发布策略测试（临时 git 仓库；需要 node）
 release-policy-test:
@@ -74,5 +74,5 @@ docker-smoke image="flyer:ci":
 release-verify tag:
     bash scripts/verify-release.sh "{{tag}}"
 
-# 本地全量门禁
-ci: check lint vuln workflows
+# 合入门禁：静态检查 + lint + 漏洞扫描 + 全量测试（含 E2E）
+check-full: check-fast lint vuln test

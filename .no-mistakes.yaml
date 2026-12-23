@@ -33,7 +33,7 @@ ci:
 document:
   instructions: |
     README.md 面向使用者，负责安装、构建、开发与部署说明；RELEASING.md 是发版不变量和流程的唯一权威；
-    AGENTS.md 与 docs/agents/ 面向 agent，记录仓库约定；GLOSSARY.md 与 docs/adr/ 记录领域词汇和架构决策。
+    AGENTS.md 面向 agent，记录仓库约定；GLOSSARY.md 记录领域词汇。
     同一事实只保留一个权威位置，其他位置用链接指向。文档和提交信息使用中文。
 
 review:
