@@ -1,0 +1,13 @@
+id: internal-no-os-exit
+valid:
+  - |
+    return err
+  - |
+    // os.Exit(1) 只能出现在 cmd/flyer
+  - |
+    if err != nil { return err }
+invalid:
+  - |
+    os.Exit(1)
+  - |
+    os.Exit(code)

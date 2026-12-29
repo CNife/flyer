@@ -1,0 +1,11 @@
+id: internal-no-os-exit
+language: Go
+files:
+  - internal/**/*.go
+message: "internal 包禁止直接 os.Exit，错误须向上返回由进程入口决定退出码 (AEL:cli_entry)"
+severity: error
+rule:
+  kind: call_expression
+  has:
+    field: function
+    regex: '^os\.Exit$'

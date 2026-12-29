@@ -1,0 +1,36 @@
+id: ast-grep-ignore-requires-reason-comment
+language: YAML
+files:
+  - .ast-grep/rules/**/*.yml
+  - .ast-grep/rules/**/*.yaml
+message: "ignores 条目必须附行内 # Reason: 注释 (bootstrap)"
+severity: error
+rule:
+  any:
+    - all:
+        - kind: block_sequence_item
+          inside:
+            kind: block_sequence
+            inside:
+              kind: block_node
+              inside:
+                kind: block_mapping_pair
+                has:
+                  field: key
+                  regex: "^[\"']?ignores[\"']?$"
+        - any:
+            - inside:
+                kind: block_sequence
+                regex: '(?m)^\s*-\s+(?:[^#\n]|#[^ ]|# [^R]|# R[^e]|# Re[^a]|# Rea[^s]|# Reas[^o]|# Reaso[^n]|# Reason[^:])*$'
+            - not:
+                precedes:
+                  kind: comment
+                  regex: '^# Reason:'
+    - kind: block_mapping_pair
+      all:
+        - has:
+            field: key
+            regex: "^[\"']?ignores[\"']?$"
+        - has:
+            field: value
+            regex: '^\[[^\]]+\]$'

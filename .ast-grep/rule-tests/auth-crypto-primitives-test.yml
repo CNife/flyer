@@ -1,0 +1,34 @@
+id: auth-crypto-primitives
+valid:
+  - |
+    import "crypto/rand"
+  - |
+    import "crypto/sha256"
+  - |
+    import "crypto/subtle"
+  - |
+    import "crypto/md5helper"
+  - |
+    import (
+      "crypto/hmac"
+      "crypto/sha256"
+
+      "golang.org/x/crypto/argon2"
+    )
+invalid:
+  - |
+    import "crypto/md5"
+  - |
+    import "crypto/sha1"
+  - |
+    import "math/rand"
+  - |
+    import r "math/rand/v2"
+  - |
+    import `math/rand`
+  - |
+    import (
+      "crypto/rand"
+
+      _ "math/rand"
+    )

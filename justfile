@@ -67,8 +67,17 @@ workflows:
 ael-check:
     ael check --no-daemon --strict
 
+# ast-grep 单文件结构边界扫描
+ast-grep-scan:
+    ast-grep scan
+
+# ast-grep 规则正负自测与 YAML 元规则自检
+ast-grep-test:
+    ast-grep test --skip-snapshot-tests
+    ast-grep scan .ast-grep/rules
+
 # 提交前快检：仅静态检查，秒级
-check-fast: fmt-check tidy-check vet workflows
+check-fast: fmt-check tidy-check vet workflows ast-grep-scan
 
 # npm launcher 测试与打包校验
 npm-test:
@@ -83,4 +92,4 @@ release-verify tag:
     bash scripts/verify-release.sh "{{tag}}"
 
 # 合入门禁：静态检查 + lint + 全量测试（含 E2E）+ npm 包校验
-check-full: check-fast lint test-all npm-test
+check-full: check-fast lint test-all npm-test ast-grep-test

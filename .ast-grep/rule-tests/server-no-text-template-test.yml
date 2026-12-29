@@ -1,0 +1,26 @@
+id: server-no-text-template
+valid:
+  - |
+    import "html/template"
+  - |
+    import "text/tabwriter"
+  - |
+    import "text/templatehelper"
+  - |
+    import (
+      "net/http"
+
+      "html/template"
+    )
+invalid:
+  - |
+    import "text/template"
+  - |
+    import tpl "text/template"
+  - |
+    import `text/template`
+  - |
+    import (
+      "net/http"
+      _ "text/template"
+    )

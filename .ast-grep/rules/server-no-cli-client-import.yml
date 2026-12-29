@@ -1,0 +1,11 @@
+id: server-no-cli-client-import
+language: Go
+files:
+  - internal/server/**/*.go
+message: "server 层禁止依赖 CLI 命令层与自有 HTTP client (AEL:server)"
+severity: error
+rule:
+  kind: import_spec
+  has:
+    field: path
+    regex: '^["`]github\.com/CNife/flyer/internal/(cli|client)(/|["`])'

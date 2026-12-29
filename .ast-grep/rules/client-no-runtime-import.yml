@@ -1,0 +1,11 @@
+id: client-no-runtime-import
+language: Go
+files:
+  - internal/client/**/*.go
+message: "client 层只依赖 wire 类型，禁止导入 CLI、pages、publish、server 与 store (AEL:client)"
+severity: error
+rule:
+  kind: import_spec
+  has:
+    field: path
+    regex: '^["`]github\.com/CNife/flyer/internal/(cli|pages|publish|server|store)(/|["`])'

@@ -31,18 +31,19 @@ just build
 
 ## 开发
 
-需要 Go 1.27+ 与 `just`；跑 lint 还需要 `golangci-lint`（版本与 CI 一致）。Arch：
+需要 Go 1.27+ 与 `just`；跑 lint 还需要 `golangci-lint` 与 `ast-grep`（版本与 CI 一致）。Arch：
 
 ```bash
-sudo pacman -S just golangci-lint
+sudo pacman -S just golangci-lint ast-grep
 AEL_VERSION=0.3.0 curl -fsSL https://ael.sh | sh   # 安装 AEL 0.3.0 到 ~/.local/bin
 ```
 
 ```bash
 just setup                # 挂载 .githooks/pre-commit，每个 clone 一次
-just check-fast           # 提交前快检：gofmt / go mod tidy / go vet / actionlint
-just check-full           # 合入门禁：check-fast + golangci-lint + 全量测试 + npm-test
+just check-fast           # 提交前快检：gofmt / go mod tidy / go vet / actionlint / ast-grep scan
+just check-full           # 合入门禁：check-fast + golangci-lint + 全量测试 + npm-test + ast-grep test
 just ael-check            # AEL 架构规格检查：ael check --no-daemon --strict
+just ast-grep-test        # ast-grep 规则正负自测与 YAML 元规则自检
 just vuln                 # 漏洞巡检：govulncheck（独立运行，不计入 check-full）
 just npm-test             # npm launcher 测试与打包校验（npm test + npm pack --dry-run）
 just test-e2e             # 只跑端到端测试
@@ -50,7 +51,7 @@ just docker-smoke flyer:ci # 本地容器 smoke（先 docker build -t flyer:ci .
 just --list               # 全部任务
 ```
 
-`just test` 包含 `test/e2e`：测试会构建真实二进制，启动只监听 `127.0.0.1` 的临时服务端，覆盖发布、密码、过期、管理、配置和并发。它不连生产地址，也不要求外部服务。CI 是合并前的权威门：PR 上并行运行 `lint`（`just check-fast` + golangci-lint）、`test-linux`（`just test-race`）、`test-windows`（`just test`）、`npm`（`just npm-test`）与 `ael`（固定 AEL 0.3.0，执行 `ael check --allow-spec-edit --strict --base` 并附 `ael diff` 摘要）；`vuln` 作为独立 job 运行但不阻断 PR；`test-macos` 与 `release-config` 仅在每周 schedule 与 workflow_dispatch 运行，`release-config` 在 PR 修改打包、容器或版本号相关文件时也会按需运行。
+`just test` 包含 `test/e2e`：测试会构建真实二进制，启动只监听 `127.0.0.1` 的临时服务端，覆盖发布、密码、过期、管理、配置和并发。它不连生产地址，也不要求外部服务。CI 是合并前的权威门：PR 上并行运行 `lint`（固定 ast-grep 0.50.0，执行 `just check-fast`、`just ast-grep-test` + golangci-lint）、`test-linux`（`just test-race`）、`test-windows`（`just test`）、`npm`（`just npm-test`）与 `ael`（固定 AEL 0.3.0，执行 `ael check --allow-spec-edit --strict --base` 并附 `ael diff` 摘要）；`vuln` 作为独立 job 运行但不阻断 PR；`test-macos` 与 `release-config` 仅在每周 schedule 与 workflow_dispatch 运行，`release-config` 在 PR 修改打包、容器或版本号相关文件时也会按需运行。
 
 ## 服务端部署
 

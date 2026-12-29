@@ -1,0 +1,28 @@
+id: internal-no-os-alias
+valid:
+  - |
+    import "os"
+  - |
+    import "os/exec"
+  - |
+    import _ "embed"
+  - |
+    import (
+      "fmt"
+      "os"
+    )
+invalid:
+  - |
+    import disk "os"
+  - |
+    import . "os"
+  - |
+    import _ "os"
+  - |
+    import disk `os`
+  - |
+    import (
+      "fmt"
+
+      disk "os"
+    )

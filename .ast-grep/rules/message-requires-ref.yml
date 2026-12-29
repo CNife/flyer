@@ -1,0 +1,17 @@
+id: ast-grep-rule-message-requires-ref
+language: YAML
+files:
+  - .ast-grep/rules/**/*.yml
+  - .ast-grep/rules/**/*.yaml
+message: "规则 message 必须标注出处：#<num> / commit hash / AEL:<id> / (baseline|bootstrap) (bootstrap)"
+severity: error
+rule:
+  kind: block_mapping_pair
+  all:
+    - has:
+        field: key
+        regex: "^[\"']?message[\"']?$"
+    - not:
+        has:
+          field: value
+          regex: '(#\d+|\b[0-9a-f]{7,40}\b|\bAEL:[A-Za-z0-9_-]+\b|\b(?:baseline|bootstrap)\b)'

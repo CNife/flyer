@@ -1,0 +1,17 @@
+id: internal-no-os-alias
+language: Go
+files:
+  - internal/**/*.go
+ignores:
+  - internal/**/*_test.go # Reason: 测试不参与生产退出与 Page 写入路径
+message: "internal 包禁止给 os 设置导入别名或点导入，避免 os.Exit 与 Page 原子写入结构规则被绕过 (AEL:cli_entry AEL:atomic_page_write)"
+severity: error
+rule:
+  kind: import_spec
+  all:
+    - has:
+        field: path
+        regex: '^["`]os["`]$'
+    - has:
+        field: name
+        regex: '.+'

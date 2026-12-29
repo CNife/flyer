@@ -1,0 +1,12 @@
+id: rules-no-transport-import
+language: Go
+files:
+  - internal/publish/**/*.go
+  - internal/pages/**/*.go
+message: "publish/pages 领域规则位于持久化接缝之后，禁止导入传输层的 cli、client 与 server (AEL:publish AEL:pages)"
+severity: error
+rule:
+  kind: import_spec
+  has:
+    field: path
+    regex: '^["`]github\.com/CNife/flyer/internal/(cli|client|server)(/|["`])'

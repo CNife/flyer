@@ -1,0 +1,28 @@
+id: client-no-runtime-import
+valid:
+  - |
+    import "net/http"
+  - |
+    import "github.com/CNife/flyer/internal/api"
+  - |
+    import "github.com/CNife/flyer/internal/storehelper"
+  - |
+    import (
+      "bytes"
+      "encoding/json"
+
+      "github.com/CNife/flyer/internal/api"
+    )
+invalid:
+  - |
+    import "github.com/CNife/flyer/internal/cli"
+  - |
+    import "github.com/CNife/flyer/internal/pages"
+  - |
+    import p "github.com/CNife/flyer/internal/publish"
+  - |
+    import "github.com/CNife/flyer/internal/server"
+  - |
+    import _ "github.com/CNife/flyer/internal/store"
+  - |
+    import `github.com/CNife/flyer/internal/store`

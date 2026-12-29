@@ -20,6 +20,7 @@ env:
   GOLANGCI_LINT_VERSION: v2.15.0
   JUST_VERSION: "1.59.0"
   AEL_VERSION: "0.3.0"
+  AST_GREP_VERSION: "0.50.0"
 
 jobs:
   lint:
@@ -37,8 +38,19 @@ jobs:
         with:
           just-version: ${{ env.JUST_VERSION }}
 
+      - name: Install ast-grep
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL -o /tmp/ast-grep.zip "https://github.com/ast-grep/ast-grep/releases/download/${AST_GREP_VERSION}/app-x86_64-unknown-linux-gnu.zip"
+          unzip -o /tmp/ast-grep.zip ast-grep -d "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/ast-grep" --version
+
       - name: Fast gate
         run: just check-fast
+
+      - name: ast-grep rules
+        run: just ast-grep-test
 
       - name: Lint
         uses: golangci/golangci-lint-action@v9
