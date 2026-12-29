@@ -1,0 +1,25 @@
+id: store-atomic-page-write
+valid:
+  - |
+    os.CreateTemp(s.pagesDir, ".upload-*")
+  - |
+    os.Rename(tmpName, dest)
+  - |
+    os.Open(filepath.Join(s.pagesDir, fileName))
+  - |
+    os.WriteFile("config.toml", b, 0o600)
+  - |
+    os.Create("config.toml")
+  - |
+    // os.WriteFile 必须替换为临时文件加 rename
+invalid:
+  - |
+    os.WriteFile(filepath.Join(s.pagesDir, fileName), html, 0o640)
+  - |
+    os.Create(filepath.Join(s.pagesDir, fileName))
+  - |
+    os.WriteFile(
+      s.pagesDir + "/page.html",
+      html,
+      0o640,
+    )

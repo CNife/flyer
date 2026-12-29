@@ -1,0 +1,31 @@
+id: runtime-primitives-no-upward-import
+valid:
+  - |
+    import "time"
+  - |
+    import "github.com/CNife/flyer/internal/api"
+  - |
+    import "github.com/CNife/flyer/internal/storehelper"
+  - |
+    import (
+      "crypto/subtle"
+
+      "github.com/CNife/flyer/internal/api"
+    )
+invalid:
+  - |
+    import "github.com/CNife/flyer/internal/store"
+  - |
+    import v "github.com/CNife/flyer/internal/server"
+  - |
+    import _ "github.com/CNife/flyer/internal/cli"
+  - |
+    import `github.com/CNife/flyer/internal/publish`
+  - |
+    import (
+      "time"
+
+      "github.com/CNife/flyer/internal/publish"
+    )
+  - |
+    import "github.com/CNife/flyer/internal/client"

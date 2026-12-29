@@ -1,0 +1,21 @@
+id: server-no-http-alias
+valid:
+  - |
+    import "net/http"
+  - |
+    import "net/http/httptest"
+  - |
+    import h "net/http/httptest"
+  - |
+    import (
+      "net/http"
+    )
+invalid:
+  - |
+    import h "net/http"
+  - |
+    import . "net/http"
+  - |
+    import _ "net/http"
+  - |
+    import h `net/http`

@@ -1,0 +1,11 @@
+id: auth-crypto-primitives
+language: Go
+files:
+  - internal/auth/**/*.go
+message: "auth 层禁止弱哈希与非密码学随机源，凭证必须使用 SHA-256/argon2id 与 crypto/rand (AEL:credential_integrity)"
+severity: error
+rule:
+  kind: import_spec
+  has:
+    field: path
+    regex: '^["`](crypto/md5|crypto/sha1|math/rand|math/rand/v2)["`]'

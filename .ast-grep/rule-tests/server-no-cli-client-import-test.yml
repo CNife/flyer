@@ -1,0 +1,32 @@
+id: server-no-cli-client-import
+valid:
+  - |
+    import "github.com/CNife/flyer/internal/api"
+  - |
+    import "github.com/CNife/flyer/internal/pages"
+  - |
+    import "github.com/CNife/flyer/internal/publish"
+  - |
+    import "github.com/CNife/flyer/internal/store"
+  - |
+    import "github.com/CNife/flyer/internal/clienthelper"
+  - |
+    import (
+      "net/http"
+
+      "github.com/CNife/flyer/internal/auth"
+      "github.com/CNife/flyer/internal/config"
+    )
+invalid:
+  - |
+    import "github.com/CNife/flyer/internal/cli"
+  - |
+    import c "github.com/CNife/flyer/internal/client"
+  - |
+    import `github.com/CNife/flyer/internal/cli`
+  - |
+    import (
+      "net/http"
+
+      "github.com/CNife/flyer/internal/cli"
+    )

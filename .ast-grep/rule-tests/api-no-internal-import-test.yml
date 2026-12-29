@@ -1,0 +1,31 @@
+id: api-no-internal-import
+valid:
+  - |
+    import "time"
+  - |
+    import "github.com/some/other"
+  - |
+    import (
+      "time"
+    )
+  - |
+    // 不要导入 "github.com/CNife/flyer/internal/server"
+  - |
+    import srv "example.com/github.com/CNife/flyer/internal/server"
+  - |
+    import "github.com/CNife/flyer/internalhelpers"
+invalid:
+  - |
+    import "github.com/CNife/flyer/internal/server"
+  - |
+    import srv "github.com/CNife/flyer/internal/store"
+  - |
+    import _ "github.com/CNife/flyer/internal/auth"
+  - |
+    import `github.com/CNife/flyer/internal/server`
+  - |
+    import (
+      "time"
+
+      "github.com/CNife/flyer/internal/cli"
+    )

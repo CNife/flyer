@@ -1,0 +1,30 @@
+id: server-servecontent-zero-modtime
+valid:
+  - |
+    http.ServeContent(w, r, page.FileName, time.Time{}, f)
+  - |
+    http.ServeContent(w, r, page.FileName, time.Time{ }, f)
+  - |
+    http.ServeContent(
+      w,
+      r,
+      page.FileName,
+      time.Time{
+      },
+      f,
+    )
+  - |
+    http.ServeContent(w, r, page.FileName, tm.Time{}, f)
+invalid:
+  - |
+    http.ServeContent(w, r, page.FileName, time.Now(), f)
+  - |
+    http.ServeContent(w, r, page.FileName, page.CreatedAt, f)
+  - |
+    http.ServeContent(
+      w,
+      r,
+      page.FileName,
+      time.Unix(0, 0),
+      f,
+    )

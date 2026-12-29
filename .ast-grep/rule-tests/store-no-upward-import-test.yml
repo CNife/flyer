@@ -1,0 +1,31 @@
+id: store-no-upward-import
+valid:
+  - |
+    import "database/sql"
+  - |
+    import "github.com/CNife/flyer/internal/auth"
+  - |
+    import "github.com/CNife/flyer/internal/pageshelper"
+  - |
+    import (
+      "os"
+
+      "github.com/CNife/flyer/internal/api"
+    )
+invalid:
+  - |
+    import "github.com/CNife/flyer/internal/pages"
+  - |
+    import p "github.com/CNife/flyer/internal/publish"
+  - |
+    import _ "github.com/CNife/flyer/internal/server"
+  - |
+    import `github.com/CNife/flyer/internal/cli`
+  - |
+    import (
+      "os"
+
+      "github.com/CNife/flyer/internal/cli"
+    )
+  - |
+    import "github.com/CNife/flyer/internal/client"

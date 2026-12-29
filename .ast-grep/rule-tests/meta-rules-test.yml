@@ -1,0 +1,59 @@
+id: ast-grep-rule-message-requires-ref
+valid:
+  - |
+    message: "禁止 core 层向上依赖 (#123)"
+  - |
+    message: "禁止使用 any 逃生门 (a1b2c3d)"
+  - |
+    message: "遵循 AEL:core-boundary 约束"
+  - |
+    message: "建库初始规则 (baseline)"
+  - |
+    message: "元规则自身自检 (bootstrap)"
+  - |
+    "message": "引号键合法出处 (#45)"
+invalid:
+  - |
+    message: "禁止 core 层向上依赖"
+  - |
+    message: "请遵守分层约束，详见文档"
+  - |
+    "message": "引号键缺少出处"
+  - |
+    'message': "单引号键缺少出处"
+---
+id: ast-grep-ignore-requires-reason-comment
+valid:
+  - |
+    ignores:
+      - "src/legacy/a.ts" # Reason: legacy baseline, cleanup #200
+  - |
+    ignores: []
+invalid:
+  - |
+    ignores:
+      - "src/legacy/a.ts"
+  - |
+    ignores:
+      - "src/legacy/a.ts" # TODO: 待清理
+  - |
+    ignores:
+      - "src/legacy/a.ts"
+      # Reason: legacy baseline
+  - |
+    ignores:
+      - "src/legacy/a.ts" # Reason: first
+      - "src/legacy/b.ts"
+  - |
+    ignores:
+      - "src/#legacy.ts"
+      # Reason: legacy baseline
+  - |
+    ignores: ["src/legacy/a.ts"]
+  - |
+    ignores: ["src/legacy/a.ts", "src/legacy/b.ts"]
+  - |
+    "ignores":
+      - "src/legacy/a.ts"
+  - |
+    'ignores': ["src/legacy/a.ts"]

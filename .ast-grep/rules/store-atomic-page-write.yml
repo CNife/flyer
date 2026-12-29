@@ -1,0 +1,17 @@
+id: store-atomic-page-write
+language: Go
+files:
+  - internal/store/**/*.go
+ignores:
+  - internal/store/**/*_test.go # Reason: 测试夹具允许直接写临时文件，生产 Page 写入必须走原子路径
+message: "pagesDir 下的 Page 文件必须先写临时文件并同步，再原子移入，禁止直接 os.WriteFile/os.Create (AEL:atomic_page_write)"
+severity: error
+rule:
+  kind: call_expression
+  all:
+    - has:
+        field: function
+        regex: '^os\.(WriteFile|Create)$'
+    - has:
+        kind: argument_list
+        regex: 'pagesDir'

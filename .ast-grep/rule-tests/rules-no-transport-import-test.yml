@@ -1,0 +1,32 @@
+id: rules-no-transport-import
+valid:
+  - |
+    import "github.com/CNife/flyer/internal/api"
+  - |
+    import "github.com/CNife/flyer/internal/auth"
+  - |
+    import "github.com/CNife/flyer/internal/store"
+  - |
+    import "github.com/CNife/flyer/internal/serverhelper"
+  - |
+    import (
+      "context"
+
+      "github.com/CNife/flyer/internal/auth"
+      "github.com/CNife/flyer/internal/store"
+    )
+invalid:
+  - |
+    import "github.com/CNife/flyer/internal/cli"
+  - |
+    import c "github.com/CNife/flyer/internal/client"
+  - |
+    import _ "github.com/CNife/flyer/internal/server"
+  - |
+    import `github.com/CNife/flyer/internal/server`
+  - |
+    import (
+      "context"
+
+      "github.com/CNife/flyer/internal/server"
+    )

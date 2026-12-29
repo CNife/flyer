@@ -1,0 +1,17 @@
+id: server-no-http-alias
+language: Go
+files:
+  - internal/server/**/*.go
+ignores:
+  - internal/server/**/*_test.go # Reason: 测试允许使用辅助导入，生产 ServeContent 调用由规范规则约束
+message: "server 层禁止给 net/http 设置导入别名或点导入，避免 ServeContent 零 modtime 规则被绕过 (AEL:no_store_headers)"
+severity: error
+rule:
+  kind: import_spec
+  all:
+    - has:
+        field: path
+        regex: '^["`]net/http["`]$'
+    - has:
+        field: name
+        regex: '.+'

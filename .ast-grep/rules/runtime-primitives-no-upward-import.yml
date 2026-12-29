@@ -1,0 +1,12 @@
+id: runtime-primitives-no-upward-import
+language: Go
+files:
+  - internal/auth/**/*.go
+  - internal/config/**/*.go
+message: "auth/config 基础层禁止依赖传输、领域规则、持久化与运行时组件；基础原语须保持独立 (AEL:auth AEL:config)"
+severity: error
+rule:
+  kind: import_spec
+  has:
+    field: path
+    regex: '^["`]github\.com/CNife/flyer/internal/(cli|client|pages|publish|server|store)(/|["`])'

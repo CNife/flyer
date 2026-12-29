@@ -1,0 +1,11 @@
+id: store-no-upward-import
+language: Go
+files:
+  - internal/store/**/*.go
+message: "store 持久化层禁止依赖领域规则与传输层，调用方只能向下依赖 (AEL:store)"
+severity: error
+rule:
+  kind: import_spec
+  has:
+    field: path
+    regex: '^["`]github\.com/CNife/flyer/internal/(cli|client|pages|publish|server)(/|["`])'

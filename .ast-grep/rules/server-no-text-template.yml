@@ -1,0 +1,11 @@
+id: server-no-text-template
+language: Go
+files:
+  - internal/server/**/*.go
+message: "server 层渲染 HTML 必须使用 html/template 自动转义，禁止 text/template (AEL:password_protect)"
+severity: error
+rule:
+  kind: import_spec
+  has:
+    field: path
+    regex: '^["`]text/template["`]'

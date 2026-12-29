@@ -1,0 +1,12 @@
+id: server-servecontent-zero-modtime
+language: Go
+files:
+  - internal/server/**/*.go
+message: "ServeContent 必须传入零值 time.Time{}，避免过期 If-Modified-Since 命中 304 掩盖更新 (AEL:no_store_headers)"
+severity: error
+rule:
+  pattern: http.ServeContent($W, $R, $NAME, $MOD, $F)
+constraints:
+  MOD:
+    not:
+      pattern: $T.Time{}

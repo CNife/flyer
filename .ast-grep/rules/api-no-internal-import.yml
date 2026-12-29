@@ -1,0 +1,11 @@
+id: api-no-internal-import
+language: Go
+files:
+  - internal/api/**/*.go
+message: "api 层禁止导入内部运行时包；Wire 类型须保持无运行时依赖以同时服务 client 与 server (AEL:api)"
+severity: error
+rule:
+  kind: import_spec
+  has:
+    field: path
+    regex: '^["`]github\.com/CNife/flyer/internal/'
